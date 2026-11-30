@@ -1,7 +1,7 @@
-# [Productnaam]
+# [Gigglewave]
 
 ## Klantwens
-[Wie is de klant en wat wil die kunnen doen?]
+Nederlandse Meme- & Humor-pagina's op Instagram of TikTok, wil dat volgers onderling meme's kunnen delen
 
 ## Hoofdissues
 - [D) Klantvraag en ontwerp](https://github.com/TEAM/REPO/issues/NUMMER-D)
