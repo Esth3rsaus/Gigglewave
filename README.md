@@ -11,7 +11,7 @@ Nederlandse Meme- & Humor-pagina's op Instagram of TikTok, wil dat volgers onder
 
 ## Zo gebruik je het
 1. Log in of maak een acount aan, de knop staat rechts boven.
-2. Vertel een grap of deel je eerste video.
+2. Vertel een grap of deel je video.
 
 ## Code en demo
 - [Broncode](https://github.com/TEAM/REPO)
