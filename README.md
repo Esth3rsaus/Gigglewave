@@ -14,6 +14,6 @@ Nederlandse Meme- & Humor-pagina's op Instagram of TikTok, wil dat volgers onder
 2. Vertel een grap of deel je video.
 
 ## Code en demo
-- [Broncode](https://github.com/TEAM/REPO)
+- [Broncode](https://github.com/Esth3rsaus/Gigglewave)
 - [Open de demo](https://esth3rsaus.github.io/Gigglewave/)
 
