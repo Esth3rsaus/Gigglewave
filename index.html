@@ -13,14 +13,17 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #faf5ff;
+            background-color: #f8fafc;
             transition: all 0.3s ease;
         }
         .brand-font {
             font-family: 'Fredoka', sans-serif;
         }
         .wave-bg {
-            background: linear-gradient(135deg, #9333ea 0%, #ec4899 50%, #f59e0b 100%);
+            background: linear-gradient(135deg, #9333ea 0%, #ec4899 100%);
+        }
+        .nav-gradient {
+            background: linear-gradient(90deg, #9333ea 0%, #c026d3 50%, #ec4899 100%);
         }
         /* Telefoonstand opmaak */
         body.phone-mode {
@@ -32,7 +35,7 @@
             max-width: 412px;
             min-height: 820px;
             margin: 0 auto;
-            background-color: #faf5ff;
+            background-color: #f8fafc;
             border: 12px solid #111827;
             border-radius: 2.5rem;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
@@ -45,49 +48,101 @@
 <body class="text-gray-800 antialiased">
     <div id="app-shell" class="min-h-screen flex flex-col">
         <!-- Navigatiebalk -->
-        <header class="bg-white/90 backdrop-blur-md sticky top-0 z-40 border-b border-purple-100 shadow-sm">
-            <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+        <header class="nav-gradient text-white sticky top-0 z-40 shadow-md">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-2">
                 <!-- Logo -->
-                <button onclick="switchView('frontpage')" class="flex items-center gap-2.5 text-left focus:outline-none group">
-                    <div class="w-10 h-10 rounded-2xl wave-bg flex items-center justify-center text-white shadow-md group-hover:scale-105 transition">
-                        <i class="fa-solid fa-face-laugh-beam text-xl"></i>
-                    </div>
-                    <div>
-                        <span class="brand-font text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-600 via-pink-500 to-amber-500">
-                            Gigglewave
-                        </span>
-                    </div>
+                <button onclick="switchView('frontpage')" class="flex items-center gap-2 text-left focus:outline-none group">
+                    <i class="fa-solid fa-water text-xl sm:text-2xl text-white/95 group-hover:scale-105 transition"></i>
+                    <span class="brand-font text-xl sm:text-2xl font-bold text-white tracking-wide">
+                        Gigglewave
+                    </span>
+                    <span class="text-xl sm:text-2xl">😄</span>
                 </button>
 
                 <!-- Navigatie & Account knoppen -->
-                <div class="flex items-center gap-2">
-                    <button id="nav-frontpage" onclick="switchView('frontpage')" class="px-3 py-1.5 rounded-full text-sm font-semibold text-purple-600 bg-purple-50 hover:bg-purple-100 transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-house"></i>
-                        <span class="hidden sm:inline">Feed</span>
+                <nav class="flex items-center gap-3 sm:gap-6">
+                    <button id="nav-frontpage" onclick="switchView('frontpage')" class="text-sm sm:text-base font-bold text-white underline underline-offset-8 decoration-2 transition">
+                        Voorpagina
                     </button>
 
-                    <button id="nav-profile" onclick="switchView('profile')" class="flex items-center gap-2 px-2.5 py-1 rounded-full hover:bg-purple-50 border border-transparent hover:border-purple-100 transition">
-                        <img id="nav-avatar" src="https://placehold.co/120x120/a855f7/ffffff?text=G" onerror="this.src='https://placehold.co/120x120/a855f7/ffffff?text=G'" alt="Avatar" class="w-7 h-7 rounded-full object-cover border border-purple-200">
-                        <span id="nav-username" class="text-sm font-semibold text-gray-700 max-w-[100px] truncate hidden sm:inline">Profiel</span>
+                    <button id="nav-discover" onclick="switchView('discover')" class="text-sm sm:text-base font-medium text-white/90 hover:text-white transition">
+                        Ontdekken
                     </button>
 
-                    <button id="nav-google-btn" onclick="loginWithGoogle()" class="flex items-center gap-2 bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold px-3 py-1.5 rounded-full shadow-sm transition text-sm">
+                    <button id="nav-profile" onclick="switchView('profile')" class="flex items-center gap-2 text-sm sm:text-base font-medium text-white/90 hover:text-white transition rounded-full px-1.5 py-0.5">
+                        <img id="nav-avatar" src="https://placehold.co/120x120/a855f7/ffffff?text=G" onerror="this.src='https://placehold.co/120x120/a855f7/ffffff?text=G'" alt="Avatar" class="w-7 h-7 rounded-full object-cover border-2 border-white/70">
+                        <span id="nav-username" class="max-w-[95px] truncate hidden sm:inline">Profiel</span>
+                    </button>
+
+                    <button id="nav-google-btn" onclick="loginWithGoogle()" class="flex items-center gap-2 bg-white hover:bg-purple-50 text-purple-700 font-bold px-4 py-1.5 rounded-full shadow-sm transition text-sm">
                         <i class="fa-brands fa-google text-red-500"></i>
-                        <span class="hidden sm:inline">Inloggen</span>
+                        <span>Inloggen</span>
                     </button>
 
-                    <button id="nav-logout-btn" onclick="logoutUser()" class="hidden flex items-center gap-2 bg-gray-100 hover:bg-red-50 hover:text-red-600 text-gray-700 font-semibold px-3 py-1.5 rounded-full transition text-sm" title="Uitloggen">
+                    <button id="nav-logout-btn" onclick="logoutUser()" class="hidden flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white border border-white/30 font-semibold px-3.5 py-1.5 rounded-full transition text-sm" title="Uitloggen">
                         <i class="fa-solid fa-right-from-bracket"></i>
                         <span class="hidden sm:inline">Uitloggen</span>
                     </button>
-                </div>
+                </nav>
             </div>
         </header>
 
         <!-- Main Container -->
-        <main class="max-w-3xl w-full mx-auto px-4 py-6 flex-1">
-            <!-- VIEW 1: FRONTPAGE / FEED -->
-            <div id="view-frontpage">
+        <main class="max-w-4xl w-full mx-auto px-4 py-8 flex-1">
+            <!-- VIEW 1: VOORPAGINA (LANDING) -->
+            <div id="view-frontpage" class="space-y-10">
+                <!-- Grote Hero Banner -->
+                <section class="wave-bg rounded-3xl px-6 py-12 sm:px-12 sm:py-16 text-center text-white shadow-xl relative overflow-hidden">
+                    <div class="max-w-2xl mx-auto space-y-5">
+                        <h1 class="brand-font text-4xl sm:text-5xl md:text-6xl font-bold leading-tight tracking-tight">
+                            Dé plek voor een <span class="text-yellow-300">glimlach!</span>
+                        </h1>
+                        <div class="text-5xl sm:text-6xl select-none">😄</div>
+                        <p class="text-white/95 text-base sm:text-lg leading-relaxed max-w-xl mx-auto">
+                            Welkom bij <strong class="font-bold">Gigglewave</strong> 🌊😂. Dit is jouw dagelijkse dosis humor op het internet. Deel je favoriete (of pijnlijkste) moppen, ontdek hilarische video's, en lach samen met de rest van de community.
+                        </p>
+                        <div class="pt-3">
+                            <button onclick="switchView('discover')" class="inline-flex items-center gap-2.5 bg-white text-purple-700 hover:bg-purple-50 font-bold text-base sm:text-lg px-8 py-3.5 rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition">
+                                <span>Begin met Ontdekken!</span>
+                                <span>🚀</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Drie Feature Kaarten -->
+                <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Kaart 1: Plaats Moppen -->
+                    <div onclick="goToDiscoverWith('joke', 'newest')" class="bg-white rounded-2xl p-8 text-center shadow-sm hover:shadow-md border border-gray-100 transition cursor-pointer group">
+                        <div class="text-4xl sm:text-5xl mb-4 group-hover:scale-110 transition-transform">🎭</div>
+                        <h2 class="font-bold text-gray-800 text-lg mb-2">Plaats Moppen</h2>
+                        <p class="text-sm text-gray-500 leading-relaxed">
+                            Ben jij de grappigste thuis? Test je materiaal en deel je beste woordgrappen met de hele wereld.
+                        </p>
+                    </div>
+
+                    <!-- Kaart 2: Deel Video's -->
+                    <div onclick="goToDiscoverWith('video', 'newest')" class="bg-white rounded-2xl p-8 text-center shadow-sm hover:shadow-md border border-gray-100 transition cursor-pointer group">
+                        <div class="text-4xl sm:text-5xl mb-4 group-hover:scale-110 transition-transform">📺</div>
+                        <h2 class="font-bold text-gray-800 text-lg mb-2">Deel Video's</h2>
+                        <p class="text-sm text-gray-500 leading-relaxed">
+                            YouTube video gezien waar je stuk om ging? Drop de link en laat anderen meegenieten.
+                        </p>
+                    </div>
+
+                    <!-- Kaart 3: Word een Legende -->
+                    <div onclick="goToDiscoverWith('joke', 'popular')" class="bg-white rounded-2xl p-8 text-center shadow-sm hover:shadow-md border border-gray-100 transition cursor-pointer group">
+                        <div class="text-4xl sm:text-5xl mb-4 group-hover:scale-110 transition-transform">🌟</div>
+                        <h2 class="font-bold text-gray-800 text-lg mb-2">Word een Legende</h2>
+                        <p class="text-sm text-gray-500 leading-relaxed">
+                            Verzamel likes, bouw een vette reputatie op en stijg naar de top van de comedy ranglijst.
+                        </p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- VIEW 2: ONTDEKKEN / COMMUNITY FEED -->
+            <div id="view-discover" class="hidden max-w-3xl mx-auto">
                 <!-- Create Post Card -->
                 <div class="bg-white rounded-2xl shadow-md border border-purple-100 overflow-hidden mb-8">
                     <!-- Tabs -->
@@ -151,104 +206,76 @@
                                 Plaatsen <i class="fa-solid fa-paper-plane ml-1"></i>
                             </button>
                         </div>
+
+                        <!-- Duidelijke foutmelding bij mislukte upload of plaatsing -->
+                        <div id="post-error-banner" class="hidden mt-4 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl flex items-start justify-between gap-3 text-sm">
+                            <div class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-exclamation text-red-500 mt-0.5 text-base"></i>
+                                <div>
+                                    <p class="font-bold">Uploaden of plaatsen mislukt</p>
+                                    <p id="post-error-text" class="text-xs text-red-600 mt-0.5">Er is een fout opgetreden bij het uploaden van je video.</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="hidePostError()" class="text-red-400 hover:text-red-600 p-1" title="Sluiten">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Feed Filter & Sort -->
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
-                    <div class="flex gap-2">
-                        <button onclick="setFilter('all')" id="filter-all" class="px-4 py-1.5 rounded-full text-sm font-semibold bg-purple-600 text-white shadow-sm transition">Alles</button>
-                        <button onclick="setFilter('joke')" id="filter-joke" class="px-4 py-1.5 rounded-full text-sm font-semibold bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 transition">Moppen</button>
-                        <button onclick="setFilter('video')" id="filter-video" class="px-4 py-1.5 rounded-full text-sm font-semibold bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 transition">Video's</button>
+                <!-- Filter & Sorteerbalk -->
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <div class="flex items-center gap-2">
+                        <button id="filter-all" onclick="setFilter('all')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-purple-600 text-white shadow-sm transition">Alles</button>
+                        <button id="filter-joke" onclick="setFilter('joke')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-gray-600 hover:bg-purple-50 border border-gray-200 transition">😂 Moppen</button>
+                        <button id="filter-video" onclick="setFilter('video')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-gray-600 hover:bg-pink-50 border border-gray-200 transition">🎬 Video's</button>
                     </div>
-                    <select id="sort-select" onchange="renderPosts()" class="bg-white border border-gray-200 text-gray-600 text-sm rounded-full px-4 py-1.5 focus:outline-none focus:ring-2 focus:ring-purple-400">
+                    <select id="sort-select" onchange="renderPosts()" class="bg-white border border-gray-200 text-gray-700 text-xs font-semibold rounded-full px-3.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-purple-400">
                         <option value="newest">Nieuwste eerst</option>
-                        <option value="popular">Meeste likes</option>
+                        <option value="popular">Meeste lachjes</option>
                     </select>
                 </div>
 
-                <!-- Posts Feed Container -->
-                <div id="posts-feed" class="space-y-6">
-                    <div class="text-center py-12 text-gray-400">
-                        <i class="fa-solid fa-spinner fa-spin text-3xl text-purple-500 mb-3"></i>
-                        <p>Gigglewave laden...</p>
-                    </div>
-                </div>
+                <!-- Algemene Feed -->
+                <div id="posts-feed" class="space-y-4"></div>
             </div>
 
-            <!-- VIEW 2: PROFILE PAGE -->
-            <div id="view-profile" class="hidden space-y-6">
-                <div class="bg-white rounded-2xl shadow-md border border-purple-100 overflow-hidden">
-                    <div class="wave-bg h-24"></div>
-                    <div class="px-6 pb-6">
-                        <div class="relative flex flex-col sm:flex-row sm:items-end justify-between -mt-12 mb-6 gap-4">
-                            <div class="flex items-end gap-4">
-                                <img id="profile-avatar-preview" src="https://placehold.co/120x120/a855f7/ffffff?text=G" onerror="this.src='https://placehold.co/120x120/a855f7/ffffff?text=G'" alt="Profielfoto" class="w-24 h-24 rounded-full border-4 border-white shadow-md object-cover bg-purple-100">
-                                <div>
-                                    <h2 id="profile-display-title" class="text-2xl font-bold text-gray-800">Anonieme Giechelaar</h2>
-                                    <span id="profile-account-badge" class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-600">
-                                        <i class="fa-solid fa-user-secret"></i> Gast-account
-                                    </span>
-                                </div>
-                            </div>
-
-                            <div id="profile-auth-actions">
-                                <button id="btn-profile-google-login" onclick="loginWithGoogle()" class="flex items-center gap-2 bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold px-4 py-2 rounded-full shadow-sm transition text-sm">
-                                    <i class="fa-brands fa-google text-red-500"></i> Koppel Google Account
-                                </button>
-                                <button id="btn-profile-logout" onclick="logoutUser()" class="hidden flex items-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold px-4 py-2 rounded-full transition text-sm">
-                                    <i class="fa-solid fa-right-from-bracket"></i> Uitloggen
-                                </button>
-                            </div>
+            <!-- VIEW 3: PROFIELPAGINA -->
+            <div id="view-profile" class="hidden max-w-3xl mx-auto space-y-6">
+                    <div class="pt-5 space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Weergavenaam</label>
+                            <input type="text" id="profile-name-input" placeholder="Jouw naam op Gigglewave" class="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400 text-gray-700">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Profielfoto URL (of gebruik het camera-icoon hierboven)</label>
+                            <input type="text" id="profile-avatar-url" oninput="previewAvatarUrl(this.value)" placeholder="https://..." class="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400 text-gray-700">
                         </div>
 
-                        <!-- Edit Profile Form -->
-                        <div class="border-t border-gray-100 pt-5 space-y-4">
-                            <h3 class="font-bold text-gray-700 text-lg">Profiel Instellingen</h3>
-                            
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Account Naam</label>
-                                    <input type="text" id="profile-name-input" placeholder="Jouw weergavenaam" maxlength="30" class="w-full px-4 py-2 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400 text-gray-700">
+                        <!-- Telefoonstand schakelaar -->
+                        <div class="flex items-center justify-between p-4 bg-purple-50/70 rounded-xl border border-purple-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center">
+                                    <i class="fa-solid fa-mobile-screen-button text-lg"></i>
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">Profielfoto (Upload of Link)</label>
-                                    <div class="flex gap-2">
-                                        <input type="url" id="profile-avatar-url" oninput="previewAvatarUrl(this.value)" placeholder="https://... afbeeldingslink" class="w-full px-4 py-2 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400 text-gray-700 text-sm">
-                                        <label class="cursor-pointer bg-purple-100 hover:bg-purple-200 text-purple-700 px-3 py-2 rounded-xl flex items-center justify-center transition shrink-0" title="Upload foto vanaf apparaat">
-                                            <i class="fa-solid fa-camera"></i>
-                                            <input type="file" accept="image/*" onchange="handleAvatarUpload(event)" class="hidden">
-                                        </label>
-                                    </div>
+                                    <p class="font-bold text-gray-800 text-sm">Telefoonstand</p>
+                                    <p class="text-xs text-gray-500">Bekijk Gigglewave in een compact telefoonformaat</p>
                                 </div>
                             </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="phone-mode-toggle" onchange="togglePhoneMode(this.checked)" class="sr-only peer">
+                                <div class="w-11 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-600"></div>
+                            </label>
+                        </div>
 
-                            <!-- Telefoonstand Schakelaar -->
-                            <div class="flex items-center justify-between bg-purple-50/70 border border-purple-100 p-4 rounded-xl">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center shrink-0">
-                                        <i class="fa-solid fa-mobile-screen-button text-lg"></i>
-                                    </div>
-                                    <div>
-                                        <p class="font-bold text-gray-800 text-sm">Telefoonstand</p>
-                                        <p class="text-xs text-gray-500">Bekijk Gigglewave in een compact mobiel schermformaat</p>
-                                    </div>
-                                </div>
-                                <label class="relative inline-flex items-center cursor-pointer">
-                                    <input type="checkbox" id="phone-mode-toggle" onchange="togglePhoneMode(this.checked)" class="sr-only peer">
-                                    <div class="w-11 h-6 bg-gray-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-purple-400 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-600"></div>
-                                </label>
-                            </div>
-
-                            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-                                <button onclick="openDeleteModal()" class="text-red-500 hover:text-red-700 hover:bg-red-50 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2">
-                                    <i class="fa-solid fa-trash-can"></i> Account verwijderen
-                                </button>
-
-                                <button onclick="saveProfile()" class="wave-bg text-white font-bold py-2 px-6 rounded-full shadow hover:shadow-md transition text-sm">
-                                    Wijzigingen Opslaan <i class="fa-solid fa-check ml-1"></i>
-                                </button>
-                            </div>
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                            <button onclick="openDeleteModal()" class="text-red-500 hover:text-red-700 hover:bg-red-50 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2">
+                                <i class="fa-solid fa-user-xmark"></i> Account verwijderen
+                            </button>
+                            <button onclick="saveProfile()" class="wave-bg text-white font-bold px-6 py-2.5 rounded-full shadow hover:opacity-95 transition text-sm">
+                                Wijzigingen Opslaan
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -326,7 +353,7 @@
         import { getFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, arrayUnion, arrayRemove, initializeFirestore, memoryLocalCache } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
         import { getStorage, ref as storageRef, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
 
-        // Eigen Firebase configuratie voor Gigglewave
+        // Firebase-configuratie (gigglewave-6d435)
         const firebaseConfig = {
             apiKey: "AIzaSyDj3d5avdZYvzn_kaqNPKZEc_e-BdQUgaU",
             authDomain: "gigglewave-6d435.firebaseapp.com",
@@ -338,7 +365,14 @@
         };
 
         const appId = firebaseConfig.projectId;
-        let app, auth, db, storage;
+        const DEFAULT_AVATAR = "https://placehold.co/120x120/a855f7/ffffff?text=G";
+        const LOCAL_POSTS_KEY = "gw_posts_v2";
+        const LOCAL_USER_KEY = "gw_local_uid_v2";
+
+        let app = null;
+        let auth = null;
+        let db = null;
+        let storage = null;
         let useFirestore = false;
 
         try {
@@ -350,80 +384,245 @@
             });
             storage = getStorage(app);
             useFirestore = true;
-        } catch (e) {
-            console.warn("Firebase kon niet direct worden geïnitialiseerd, lokale opslag actief:", e);
+        } catch (err) {
+            console.warn("Firebase initialisatie overgeslagen, lokale modus actief:", err);
         }
 
-        // Global App State
+        // Globale app-state
         window.currentUser = null;
         window.isSimulatedGoogleLogin = false;
+        window.currentTab = "joke";
+        window.currentVideoSource = "youtube";
+        window.selectedVideoFile = null;
+        window.currentFilter = "all";
+        window.allPosts = [];
         window.userProfile = {
-            displayName: 'Anonieme Giechelaar',
-            photoURL: '',
+            name: "Anonieme Giechelaar",
+            avatar: DEFAULT_AVATAR,
             phoneMode: false
         };
-        window.allPosts = [];
-        window.currentTab = 'joke';
-        window.videoSource = 'youtube';
-        window.selectedVideoFile = null;
-        window.currentView = 'frontpage';
-        window.currentFilter = 'all';
 
-        // Local Storage Helpers (Fallback)
-        const LOCAL_POSTS_KEY = 'gigglewave_local_posts';
-        const LOCAL_USER_KEY = 'gigglewave_local_user';
+        // Hulpfuncties voor teksten, tijd & YouTube
+        window.escapeHTML = function(str) {
+            if (!str) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        };
 
-        function getInitialDemoPosts() {
+        window.timeAgo = function(timestamp) {
+            if (!timestamp) return "Zojuist";
+            const seconds = Math.floor((Date.now() - timestamp) / 1000);
+            if (seconds < 60) return "Zojuist";
+            const minutes = Math.floor(seconds / 60);
+            if (minutes < 60) return `${minutes} min geleden`;
+            const hours = Math.floor(minutes / 60);
+            if (hours < 24) return `${hours} uur geleden`;
+            const days = Math.floor(hours / 24);
+            return `${days} dagen geleden`;
+        };
+
+        window.extractYouTubeID = function(url) {
+            if (!url) return null;
+            const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+            const match = url.match(regExp);
+            return match ? match[1] : null;
+        };
+
+        // Toast & Foutmeldingen
+        let toastTimer = null;
+        window.showToast = function(msg) {
+            const toast = document.getElementById("toast");
+            const toastMsg = document.getElementById("toast-message");
+            if (!toast || !toastMsg) return;
+            toastMsg.textContent = msg;
+            toast.classList.remove("translate-y-20", "opacity-0");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("translate-y-20", "opacity-0");
+            }, 3500);
+        };
+
+        window.showPostError = function(msg) {
+            const banner = document.getElementById("post-error-banner");
+            const text = document.getElementById("post-error-text");
+            if (banner && text) {
+                text.textContent = msg;
+                banner.classList.remove("hidden");
+            }
+            window.showToast("Fout: " + msg);
+        };
+
+        window.hidePostError = function() {
+            const banner = document.getElementById("post-error-banner");
+            if (banner) banner.classList.add("hidden");
+        };
+
+        // Navigatie & Tabs
+        window.switchView = function(view) {
+            const frontpage = document.getElementById("view-frontpage");
+            const discover = document.getElementById("view-discover");
+            const profile = document.getElementById("view-profile");
+            const navFront = document.getElementById("nav-frontpage");
+            const navDisc = document.getElementById("nav-discover");
+            const navProf = document.getElementById("nav-profile");
+
+            if (frontpage) frontpage.classList.add("hidden");
+            if (discover) discover.classList.add("hidden");
+            if (profile) profile.classList.add("hidden");
+
+            if (navFront) navFront.className = "text-sm sm:text-base font-medium text-white/90 hover:text-white transition";
+            if (navDisc) navDisc.className = "text-sm sm:text-base font-medium text-white/90 hover:text-white transition";
+            if (navProf) navProf.className = "flex items-center gap-2 text-sm sm:text-base font-medium text-white/90 hover:text-white transition rounded-full px-1.5 py-0.5";
+
+            if (view === "profile") {
+                if (profile) profile.classList.remove("hidden");
+                if (navProf) navProf.className = "flex items-center gap-2 text-sm sm:text-base font-bold text-white underline underline-offset-8 decoration-2 transition rounded-full px-1.5 py-0.5";
+                renderMyPosts();
+            } else if (view === "discover") {
+                if (discover) discover.classList.remove("hidden");
+                if (navDisc) navDisc.className = "text-sm sm:text-base font-bold text-white underline underline-offset-8 decoration-2 transition";
+                renderPosts();
+            } else {
+                if (frontpage) frontpage.classList.remove("hidden");
+                if (navFront) navFront.className = "text-sm sm:text-base font-bold text-white underline underline-offset-8 decoration-2 transition";
+            }
+        };
+
+        window.goToDiscoverWith = function(tab, sortMode) {
+            window.switchView("discover");
+            window.switchTab(tab);
+            const sortSelect = document.getElementById("sort-select");
+            if (sortSelect && sortMode) {
+                sortSelect.value = sortMode;
+                renderPosts();
+            }
+        };
+
+        window.switchTab = function(tab) {
+            window.currentTab = tab;
+            window.hidePostError();
+            const tabJoke = document.getElementById("tab-joke");
+            const tabVideo = document.getElementById("tab-video");
+            const formJoke = document.getElementById("form-joke");
+            const formVideo = document.getElementById("form-video");
+
+            if (tab === "joke") {
+                tabJoke.className = "flex-1 py-3.5 px-4 font-bold text-sm sm:text-base text-purple-600 border-b-2 border-purple-600 flex items-center justify-center gap-2 transition";
+                tabVideo.className = "flex-1 py-3.5 px-4 font-bold text-sm sm:text-base text-gray-500 border-b-2 border-transparent hover:text-pink-600 flex items-center justify-center gap-2 transition";
+                formJoke.classList.remove("hidden");
+                formVideo.classList.add("hidden");
+            } else {
+                tabVideo.className = "flex-1 py-3.5 px-4 font-bold text-sm sm:text-base text-pink-600 border-b-2 border-pink-600 flex items-center justify-center gap-2 transition";
+                tabJoke.className = "flex-1 py-3.5 px-4 font-bold text-sm sm:text-base text-gray-500 border-b-2 border-transparent hover:text-purple-600 flex items-center justify-center gap-2 transition";
+                formVideo.classList.remove("hidden");
+                formJoke.classList.add("hidden");
+            }
+        };
+
+        window.switchVideoSource = function(source) {
+            window.currentVideoSource = source;
+            window.hidePostError();
+            const btnYt = document.getElementById("video-source-yt");
+            const btnFile = document.getElementById("video-source-file");
+            const boxYt = document.getElementById("video-input-youtube");
+            const boxFile = document.getElementById("video-input-file");
+
+            if (source === "youtube") {
+                btnYt.className = "flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold bg-white text-pink-600 shadow-sm transition";
+                btnFile.className = "flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold text-gray-600 hover:text-gray-800 transition";
+                boxYt.classList.remove("hidden");
+                boxFile.classList.add("hidden");
+            } else {
+                btnFile.className = "flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold bg-white text-pink-600 shadow-sm transition";
+                btnYt.className = "flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold text-gray-600 hover:text-gray-800 transition";
+                boxFile.classList.remove("hidden");
+                boxYt.classList.add("hidden");
+            }
+        };
+
+        window.handleVideoFileSelect = function(event) {
+            window.hidePostError();
+            const file = event.target.files && event.target.files[0];
+            const label = document.getElementById("video-file-label");
+            if (!file) {
+                window.selectedVideoFile = null;
+                if (label) label.textContent = "Klik om een video te kiezen uit je Drive of bestanden";
+                return;
+            }
+            if (!file.type.startsWith("video/")) {
+                window.selectedVideoFile = null;
+                event.target.value = "";
+                window.showPostError("Kies een geldig videobestand (bijv. MP4, WebM of MOV).");
+                return;
+            }
+            if (file.size > 25 * 1024 * 1024) {
+                window.selectedVideoFile = null;
+                event.target.value = "";
+                window.showPostError("Dit videobestand is groter dan 25 MB. Kies een kleiner filmpje om te uploaden.");
+                return;
+            }
+            window.selectedVideoFile = file;
+            const sizeMB = (file.size / (1024 * 1024)).toFixed(1);
+            if (label) {
+                label.innerHTML = `<span class="text-pink-600 font-bold"><i class="fa-solid fa-film mr-1"></i> ${window.escapeHTML(file.name)}</span> (${sizeMB} MB)`;
+            }
+        };
+
+        window.setFilter = function(filter) {
+            window.currentFilter = filter;
+            ["all", "joke", "video"].forEach((key) => {
+                const btn = document.getElementById("filter-" + key);
+                if (!btn) return;
+                if (key === filter) {
+                    btn.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-purple-600 text-white shadow-sm transition";
+                } else {
+                    btn.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-gray-600 hover:bg-purple-50 border border-gray-200 transition";
+                }
+            });
+            renderPosts();
+        };
+
+        // Posts opslaan & ophalen
+        function getDefaultSamplePosts() {
+            const now = Date.now();
             return [
                 {
-                    id: 'demo-1',
-                    type: 'joke',
-                    authorId: 'system-demo-1',
-                    author: 'MoppenTrommel',
-                    authorPhoto: 'https://placehold.co/120x120/a855f7/ffffff?text=M',
-                    content: 'Wat is groen en skiet van de berg af?\n\nEen skiwi! 🥝⛷️',
-                    likedBy: ['demo-user-1', 'demo-user-2', 'demo-user-3'],
-                    timestamp: new Date(Date.now() - 3600000 * 2).toISOString()
+                    id: "sample-1",
+                    type: "joke",
+                    content: "Wat is groen en skiet van de berg af?\nEen skiwi! 🥝⛷️",
+                    authorId: "gigglebot",
+                    authorName: "Kapitein Lach",
+                    authorAvatar: "https://placehold.co/120x120/9333ea/ffffff?text=KL",
+                    createdAt: now - 3600 * 1000 * 3,
+                    likes: ["u1", "u2", "u3", "u4", "u5"]
                 },
                 {
-                    id: 'demo-2',
-                    type: 'video',
-                    videoSource: 'youtube',
-                    authorId: 'system-demo-2',
-                    author: 'ComedyFanNL',
-                    authorPhoto: 'https://placehold.co/120x120/ec4899/ffffff?text=C',
-                    content: 'Hilarische dieren compilatie 🐶',
-                    videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-                    likedBy: ['demo-user-1'],
-                    timestamp: new Date(Date.now() - 3600000 * 4).toISOString()
+                    id: "sample-2",
+                    type: "joke",
+                    content: "Twee tomaten lopen op straat. Zegt de ene tegen de andere: 'Kijk uit, een vrachtwa— *SPLET*!' Zegt de andere: 'Kom op ketchup, doorlopen!' 🍅",
+                    authorId: "gigglebot",
+                    authorName: "Tomaatje99",
+                    authorAvatar: "https://placehold.co/120x120/ec4899/ffffff?text=T9",
+                    createdAt: now - 3600 * 1000 * 7,
+                    likes: ["u1", "u2", "u3"]
                 },
                 {
-                    id: 'demo-3',
-                    type: 'joke',
-                    authorId: 'system-demo-3',
-                    author: 'Lachbekje',
-                    authorPhoto: 'https://placehold.co/120x120/f59e0b/ffffff?text=L',
-                    content: 'Ik heb gisteren een boek besteld over oplichting op het internet...\n\nIk wacht nog steeds tot het binnenkomt! 📦😂',
-                    likedBy: ['demo-user-1', 'demo-user-4'],
-                    timestamp: new Date(Date.now() - 3600000 * 5).toISOString()
+                    id: "sample-3",
+                    type: "video",
+                    title: "Katten die schrikken van komkommers 🥒😹",
+                    videoSource: "youtube",
+                    youtubeId: "cNycdfFEgBc",
+                    authorId: "gigglebot",
+                    authorName: "PoesPret",
+                    authorAvatar: "https://placehold.co/120x120/f59e0b/ffffff?text=PP",
+                    createdAt: now - 3600 * 1000 * 14,
+                    likes: ["u1", "u2", "u3", "u4", "u5", "u6", "u7"]
                 }
             ];
-        }
-
-        function loadLocalPosts() {
-            try {
-                const raw = localStorage.getItem(LOCAL_POSTS_KEY);
-                if (raw) {
-                    window.allPosts = JSON.parse(raw);
-                } else {
-                    window.allPosts = getInitialDemoPosts();
-                    saveLocalPosts();
-                }
-            } catch (e) {
-                window.allPosts = getInitialDemoPosts();
-            }
-            window.renderPosts();
-            window.renderMyPosts();
         }
 
         function saveLocalPosts() {
@@ -434,831 +633,778 @@
             }
         }
 
+        function loadLocalPosts() {
+            try {
+                const raw = localStorage.getItem(LOCAL_POSTS_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        window.allPosts = parsed;
+                        renderPosts();
+                        renderMyPosts();
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.warn("Kon lokale posts niet lezen:", e);
+            }
+            window.allPosts = getDefaultSamplePosts();
+            saveLocalPosts();
+            renderPosts();
+            renderMyPosts();
+        }
+
         async function fetchPostsFromDatabase() {
-            if (!useFirestore || !window.currentUser) {
+            if (!useFirestore || !db) {
                 loadLocalPosts();
                 return;
             }
             try {
-                const postsCol = collection(db, 'artifacts', appId, 'public', 'data', 'posts');
-                const snapshot = await getDocs(postsCol);
+                const colRef = collection(db, "artifacts", appId, "public", "data", "posts");
+                const snapshot = await getDocs(colRef);
                 const fetched = [];
-                snapshot.forEach(docSnap => {
+                snapshot.forEach((docSnap) => {
                     fetched.push({ id: docSnap.id, ...docSnap.data() });
                 });
                 if (fetched.length > 0) {
                     window.allPosts = fetched;
-                } else {
-                    window.allPosts = getInitialDemoPosts();
+                    saveLocalPosts();
+                } else if (window.allPosts.length === 0) {
+                    loadLocalPosts();
+                    return;
                 }
-                window.renderPosts();
-                window.renderMyPosts();
+                renderPosts();
+                renderMyPosts();
             } catch (err) {
-                console.warn("Overschakelen naar lokale opslag voor posts:", err.message);
-                loadLocalPosts();
-            }
-        }
-
-        async function loadUserProfileFromDatabase(user) {
-            if (!user) return;
-            const localSaved = localStorage.getItem('gw_profile_' + user.uid);
-            if (localSaved) {
-                try {
-                    window.userProfile = { phoneMode: false, ...JSON.parse(localSaved) };
-                } catch (e) {}
-            } else if (!user.isAnonymous && user.displayName) {
-                window.userProfile.displayName = user.displayName;
-                window.userProfile.photoURL = user.photoURL || '';
-            }
-
-            if (useFirestore) {
-                try {
-                    const profileRef = doc(db, 'artifacts', appId, 'users', user.uid, 'profile', 'settings');
-                    const snap = await getDoc(profileRef);
-                    if (snap.exists()) {
-                        window.userProfile = { ...window.userProfile, ...snap.data() };
-                    }
-                } catch (err) {
-                    console.warn("Profiel uit lokale opslag geladen:", err.message);
-                }
-            }
-            applyPhoneMode(!!window.userProfile.phoneMode);
-            window.updateAuthUI();
-        }
-
-        async function saveUserProfileToDatabase() {
-            if (!window.currentUser) return;
-            const uid = window.currentUser.uid;
-            localStorage.setItem('gw_profile_' + uid, JSON.stringify(window.userProfile));
-
-            if (useFirestore) {
-                try {
-                    const profileRef = doc(db, 'artifacts', appId, 'users', uid, 'profile', 'settings');
-                    await setDoc(profileRef, window.userProfile, { merge: true });
-                } catch (err) {
-                    console.warn("Profiel lokaal opgeslagen:", err.message);
+                console.warn("Firestore ophalen mislukt, lokale posts getoond:", err);
+                if (window.allPosts.length === 0) {
+                    loadLocalPosts();
                 }
             }
         }
 
-        function activateLocalFallback() {
-            if (!window.currentUser) {
-                let savedUid = localStorage.getItem(LOCAL_USER_KEY);
-                if (!savedUid) {
-                    savedUid = 'local-' + Math.random().toString(36).substring(2, 10);
-                    localStorage.setItem(LOCAL_USER_KEY, savedUid);
+        // Video uploaden naar Firebase Storage met duidelijke foutafhandeling
+        function uploadVideoToStorage(file) {
+            return new Promise((resolve, reject) => {
+                if (!storage) {
+                    reject(new Error("Opslagservice (Firebase Storage) is niet beschikbaar."));
+                    return;
                 }
-                window.currentUser = { uid: savedUid, isAnonymous: true };
-            }
-            window.isSimulatedGoogleLogin = localStorage.getItem('gw_sim_google_' + window.currentUser.uid) === 'true';
-            loadUserProfileFromDatabase(window.currentUser);
-            loadLocalPosts();
-        }
+                const progressContainer = document.getElementById("upload-progress-container");
+                const progressBar = document.getElementById("upload-progress-bar");
+                const progressText = document.getElementById("upload-progress-text");
 
-        // Initialize Auth & Database
-        document.addEventListener('DOMContentLoaded', async () => {
-            if (useFirestore && auth) {
-                onAuthStateChanged(auth, async (user) => {
-                    if (user) {
-                        window.currentUser = user;
-                        await loadUserProfileFromDatabase(user);
-                        await fetchPostsFromDatabase();
-                    } else {
+                if (progressContainer) progressContainer.classList.remove("hidden");
+                if (progressBar) progressBar.style.width = "0%";
+                if (progressText) progressText.textContent = "0%";
+
+                const uid = window.currentUser ? window.currentUser.uid : "guest";
+                const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+                const filePath = `artifacts/${appId}/public/videos/${uid}/${Date.now()}_${safeName}`;
+                const fileRef = storageRef(storage, filePath);
+                const uploadTask = uploadBytesResumable(fileRef, file);
+
+                let stalledTimer = setTimeout(() => {
+                    uploadTask.cancel();
+                    reject(new Error("Het uploaden duurde te lang (time-out). Controleer je internetverbinding of Firebase Storage-regels."));
+                }, 45000);
+
+                uploadTask.on(
+                    "state_changed",
+                    (snapshot) => {
+                        const pct = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
+                        if (progressBar) progressBar.style.width = pct + "%";
+                        if (progressText) progressText.textContent = pct + "%";
+                    },
+                    (error) => {
+                        clearTimeout(stalledTimer);
+                        if (progressContainer) progressContainer.classList.add("hidden");
+                        let reason = "Uploaden naar de database is mislukt.";
+                        if (error && error.code === "storage/unauthorized") {
+                            reason = "Geen uploadrechten in Firebase Storage. Schakel Storage in en controleer de beveiligingsregels.";
+                        } else if (error && error.code === "storage/canceled") {
+                            reason = "De video-upload is geannuleerd of onderbroken.";
+                        } else if (error && error.message) {
+                            reason = "Uploadfout: " + error.message;
+                        }
+                        reject(new Error(reason));
+                    },
+                    async () => {
+                        clearTimeout(stalledTimer);
                         try {
-                            await signInAnonymously(auth);
-                        } catch (e) {
-                            console.warn("Anoniem inloggen niet actief in Firebase, lokale modus gestart.");
-                            activateLocalFallback();
+                            const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
+                            if (progressContainer) progressContainer.classList.add("hidden");
+                            resolve(downloadURL);
+                        } catch (urlErr) {
+                            if (progressContainer) progressContainer.classList.add("hidden");
+                            reject(new Error("Video geüpload, maar kon de videolink niet ophalen."));
                         }
                     }
-                });
-            } else {
-                activateLocalFallback();
-            }
-        });
-
-        // Utility Functions
-        function escapeHTML(str) {
-            if (!str) return '';
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#039;');
-        }
-
-        function extractYouTubeID(url) {
-            if (!url) return null;
-            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=|shorts\/)([^#\&\?]*).*/;
-            const match = url.match(regExp);
-            return (match && match[2].length === 11) ? match[2] : null;
-        }
-
-        function timeAgo(isoString) {
-            const date = new Date(isoString);
-            const seconds = Math.floor((new Date() - date) / 1000);
-            if (seconds < 60) return 'Zojuist';
-            const minutes = Math.floor(seconds / 60);
-            if (minutes < 60) return `${minutes} min geleden`;
-            const hours = Math.floor(minutes / 60);
-            if (hours < 24) return `${hours} uur geleden`;
-            const days = Math.floor(hours / 24);
-            return `${days} dag(en) geleden`;
-        }
-
-        window.showToast = function(msg) {
-            const toast = document.getElementById('toast');
-            const toastMsg = document.getElementById('toast-message');
-            if (!toast || !toastMsg) return;
-            toastMsg.innerText = msg;
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            clearTimeout(window._toastTimeout);
-            window._toastTimeout = setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 3200);
-        };
-
-        // Navigation & Tabs
-        window.switchView = function(viewName) {
-            window.currentView = viewName;
-            const frontView = document.getElementById('view-frontpage');
-            const profileView = document.getElementById('view-profile');
-            const navFront = document.getElementById('nav-frontpage');
-            const navProf = document.getElementById('nav-profile');
-
-            if (viewName === 'frontpage') {
-                frontView.classList.remove('hidden');
-                profileView.classList.add('hidden');
-                if (navFront) navFront.classList.add('text-purple-600', 'bg-purple-50');
-                if (navProf) navProf.classList.remove('text-purple-600', 'bg-purple-50');
-                window.renderPosts();
-            } else {
-                frontView.classList.add('hidden');
-                profileView.classList.remove('hidden');
-                if (navProf) navProf.classList.add('text-purple-600', 'bg-purple-50');
-                if (navFront) navFront.classList.remove('text-purple-600', 'bg-purple-50');
-                window.updateAuthUI();
-                window.renderMyPosts();
-            }
-        };
-
-        window.switchTab = function(tab) {
-            window.currentTab = tab;
-            const tabJoke = document.getElementById('tab-joke');
-            const tabVideo = document.getElementById('tab-video');
-            const formJoke = document.getElementById('form-joke');
-            const formVideo = document.getElementById('form-video');
-
-            if (tab === 'joke') {
-                tabJoke.classList.add('text-purple-600', 'border-purple-600');
-                tabJoke.classList.remove('text-gray-500', 'border-transparent');
-                tabVideo.classList.remove('text-pink-600', 'border-pink-600');
-                tabVideo.classList.add('text-gray-500', 'border-transparent');
-                formJoke.classList.remove('hidden');
-                formVideo.classList.add('hidden');
-            } else {
-                tabVideo.classList.add('text-pink-600', 'border-pink-600');
-                tabVideo.classList.remove('text-gray-500', 'border-transparent');
-                tabJoke.classList.remove('text-purple-600', 'border-purple-600');
-                tabJoke.classList.add('text-gray-500', 'border-transparent');
-                formVideo.classList.remove('hidden');
-                formJoke.classList.add('hidden');
-            }
-        };
-
-        window.setFilter = function(filter) {
-            window.currentFilter = filter;
-            ['all', 'joke', 'video'].forEach(f => {
-                const btn = document.getElementById('filter-' + f);
-                if (!btn) return;
-                if (f === filter) {
-                    btn.className = 'px-4 py-1.5 rounded-full text-sm font-semibold bg-purple-600 text-white shadow-sm transition';
-                } else {
-                    btn.className = 'px-4 py-1.5 rounded-full text-sm font-semibold bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 transition';
-                }
+                );
             });
-            window.renderPosts();
-        };
-
-        window.switchVideoSource = function(source) {
-            window.videoSource = source;
-            const btnYt = document.getElementById('video-source-yt');
-            const btnFile = document.getElementById('video-source-file');
-            const inputYt = document.getElementById('video-input-youtube');
-            const inputFile = document.getElementById('video-input-file');
-
-            if (source === 'youtube') {
-                btnYt.classList.add('bg-white', 'text-pink-600', 'shadow-sm');
-                btnYt.classList.remove('text-gray-600');
-                btnFile.classList.remove('bg-white', 'text-pink-600', 'shadow-sm');
-                btnFile.classList.add('text-gray-600');
-                inputYt.classList.remove('hidden');
-                inputFile.classList.add('hidden');
-            } else {
-                btnFile.classList.add('bg-white', 'text-pink-600', 'shadow-sm');
-                btnFile.classList.remove('text-gray-600');
-                btnYt.classList.remove('bg-white', 'text-pink-600', 'shadow-sm');
-                btnYt.classList.add('text-gray-600');
-                inputFile.classList.remove('hidden');
-                inputYt.classList.add('hidden');
-            }
-        };
-
-        window.handleVideoFileSelect = function(event) {
-            const file = event.target.files[0];
-            const label = document.getElementById('video-file-label');
-            if (!file) {
-                window.selectedVideoFile = null;
-                label.innerText = "Klik om een video te kiezen uit je Drive of bestanden";
-                return;
-            }
-            if (!file.type.startsWith('video/')) {
-                window.showToast("Kies een geldig videobestand (bijv. MP4 of MOV).");
-                event.target.value = '';
-                return;
-            }
-            if (file.size > 25 * 1024 * 1024) {
-                window.showToast("Deze video is groter dan 25 MB. Kies een korter filmpje.");
-                event.target.value = '';
-                return;
-            }
-            window.selectedVideoFile = file;
-            const sizeMB = (file.size / (1024 * 1024)).toFixed(1);
-            label.innerHTML = `<span class="text-pink-600 font-bold"><i class="fa-solid fa-film mr-1"></i> ${escapeHTML(file.name)}</span> (${sizeMB} MB)`;
-        };
-
-        // Upload video naar Firebase Storage (met fallback naar lokale object-URL)
-        async function uploadVideoToDatabase(file) {
-            const progressContainer = document.getElementById('upload-progress-container');
-            const progressBar = document.getElementById('upload-progress-bar');
-            const progressText = document.getElementById('upload-progress-text');
-
-            progressContainer.classList.remove('hidden');
-            progressBar.style.width = '5%';
-            progressText.innerText = '5%';
-
-            if (useFirestore && storage && window.currentUser) {
-                try {
-                    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-                    const filePath = `artifacts/${appId}/public/videos/${window.currentUser.uid}/${Date.now()}_${safeName}`;
-                    const fileRef = storageRef(storage, filePath);
-
-                    return await new Promise((resolve, reject) => {
-                        const uploadTask = uploadBytesResumable(fileRef, file);
-                        uploadTask.on(
-                            'state_changed',
-                            (snapshot) => {
-                                const pct = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
-                                progressBar.style.width = pct + '%';
-                                progressText.innerText = pct + '%';
-                            },
-                            (error) => {
-                                reject(error);
-                            },
-                            async () => {
-                                const downloadUrl = await getDownloadURL(uploadTask.snapshot.ref);
-                                resolve({ url: downloadUrl, storageType: 'cloud' });
-                            }
-                        );
-                    });
-                } catch (err) {
-                    console.warn("Firebase Storage upload overgeslagen, lokale weergave gebruikt:", err.message);
-                }
-            }
-
-            progressBar.style.width = '100%';
-            progressText.innerText = '100%';
-            const localObjectUrl = URL.createObjectURL(file);
-            return { url: localObjectUrl, storageType: 'local' };
         }
 
-        // Submitting Content
+        // Nieuwe grap of video plaatsen
         window.submitPost = async function() {
-            if (!window.currentUser) {
-                window.showToast("Oeps, er ging iets mis. Ververs de pagina.");
-                return;
-            }
+            window.hidePostError();
+            const submitBtn = document.getElementById("btn-submit-post");
+            const uid = window.currentUser ? window.currentUser.uid : "guest";
+            const authorName = window.userProfile.name || "Anonieme Giechelaar";
+            const authorAvatar = window.userProfile.avatar || DEFAULT_AVATAR;
 
-            const submitBtn = document.getElementById('btn-submit-post');
-            const postId = 'post-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+            let newPost = null;
 
-            const newPost = {
-                id: postId,
-                authorId: window.currentUser.uid,
-                author: window.userProfile.displayName,
-                authorPhoto: window.userProfile.photoURL || `https://placehold.co/120x120/a855f7/ffffff?text=${window.userProfile.displayName.charAt(0).toUpperCase()}`,
-                likedBy: [],
-                timestamp: new Date().toISOString()
-            };
-
-            if (window.currentTab === 'joke') {
-                const content = document.getElementById('joke-content').value.trim();
+            if (window.currentTab === "joke") {
+                const contentEl = document.getElementById("joke-content");
+                const content = contentEl ? contentEl.value.trim() : "";
                 if (!content) {
-                    window.showToast("Je bent vergeten de grap te typen!");
+                    window.showPostError("Typ eerst een mop of woordgrap voordat je op Plaatsen klikt!");
                     return;
                 }
-                newPost.type = 'joke';
-                newPost.content = content;
+                newPost = {
+                    id: "post-" + Date.now() + "-" + Math.random().toString(36).substring(2, 6),
+                    type: "joke",
+                    content: content,
+                    authorId: uid,
+                    authorName: authorName,
+                    authorAvatar: authorAvatar,
+                    createdAt: Date.now(),
+                    likes: []
+                };
             } else {
-                const title = document.getElementById('video-title').value.trim();
+                const titleEl = document.getElementById("video-title");
+                const title = titleEl ? titleEl.value.trim() : "";
                 if (!title) {
-                    window.showToast("Vul een leuke titel in voor je video.");
+                    window.showPostError("Geef je filmpje eerst een grappige titel!");
                     return;
                 }
 
-                if (window.videoSource === 'youtube') {
-                    const url = document.getElementById('video-url').value.trim();
-                    if (!url || !extractYouTubeID(url)) {
-                        window.showToast("Dit lijkt geen geldige YouTube link te zijn.");
+                if (window.currentVideoSource === "youtube") {
+                    const urlEl = document.getElementById("video-url");
+                    const url = urlEl ? urlEl.value.trim() : "";
+                    const ytId = window.extractYouTubeID(url);
+                    if (!ytId) {
+                        window.showPostError("Plak een geldige YouTube-link (bijv. https://youtube.com/watch?v=...).");
                         return;
                     }
-                    newPost.type = 'video';
-                    newPost.videoSource = 'youtube';
-                    newPost.content = title;
-                    newPost.videoUrl = url;
+                    newPost = {
+                        id: "post-" + Date.now() + "-" + Math.random().toString(36).substring(2, 6),
+                        type: "video",
+                        title: title,
+                        videoSource: "youtube",
+                        youtubeId: ytId,
+                        authorId: uid,
+                        authorName: authorName,
+                        authorAvatar: authorAvatar,
+                        createdAt: Date.now(),
+                        likes: []
+                    };
                 } else {
                     if (!window.selectedVideoFile) {
-                        window.showToast("Selecteer eerst een videobestand uit je Drive of apparaat.");
+                        window.showPostError("Kies eerst een videobestand uit je Drive of apparaat om te uploaden.");
                         return;
                     }
-                    submitBtn.disabled = true;
-                    submitBtn.classList.add('opacity-60', 'cursor-not-allowed');
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.classList.add("opacity-60", "cursor-not-allowed");
+                    }
                     try {
-                        const uploaded = await uploadVideoToDatabase(window.selectedVideoFile);
-                        newPost.type = 'video';
-                        newPost.videoSource = 'uploaded';
-                        newPost.content = title;
-                        newPost.videoUrl = uploaded.url;
-                        if (uploaded.storageType === 'local') {
-                            window.showToast("Video direct geplaatst (zet Firebase Storage aan voor permanente cloud-opslag).");
+                        const uploadedUrl = await uploadVideoToStorage(window.selectedVideoFile);
+                        newPost = {
+                            id: "post-" + Date.now() + "-" + Math.random().toString(36).substring(2, 6),
+                            type: "video",
+                            title: title,
+                            videoSource: "upload",
+                            videoUrl: uploadedUrl,
+                            authorId: uid,
+                            authorName: authorName,
+                            authorAvatar: authorAvatar,
+                            createdAt: Date.now(),
+                            likes: []
+                        };
+                    } catch (uploadErr) {
+                        window.showPostError(uploadErr.message || "Het uploaden van de video is mislukt.");
+                        if (submitBtn) {
+                            submitBtn.disabled = false;
+                            submitBtn.classList.remove("opacity-60", "cursor-not-allowed");
                         }
-                    } finally {
-                        submitBtn.disabled = false;
-                        submitBtn.classList.remove('opacity-60', 'cursor-not-allowed');
-                        document.getElementById('upload-progress-container').classList.add('hidden');
+                        return;
                     }
                 }
             }
 
-            if (useFirestore) {
-                try {
-                    const postRef = doc(db, 'artifacts', appId, 'public', 'data', 'posts', postId);
-                    await setDoc(postRef, newPost);
-                } catch (err) {
-                    console.warn("Kon post niet in Firestore opslaan, lokaal bewaard:", err.message);
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.classList.add("opacity-60");
+            }
+
+            try {
+                if (useFirestore && db) {
+                    const docRef = doc(db, "artifacts", appId, "public", "data", "posts", newPost.id);
+                    await setDoc(docRef, newPost);
+                }
+            } catch (dbErr) {
+                console.warn("Kon niet direct naar Firestore schrijven, lokaal bewaard:", dbErr);
+                if (newPost.videoSource === "upload") {
+                    window.showPostError("De video kon niet in de database worden opgeslagen: " + (dbErr.message || "onbekende fout"));
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.classList.remove("opacity-60", "cursor-not-allowed");
+                    }
+                    return;
                 }
             }
 
             window.allPosts.unshift(newPost);
             saveLocalPosts();
-            
-            document.getElementById('joke-content').value = '';
-            document.getElementById('video-title').value = '';
-            document.getElementById('video-url').value = '';
-            document.getElementById('video-file-input').value = '';
-            document.getElementById('video-file-label').innerText = 'Klik om een video te kiezen uit je Drive of bestanden';
+            renderPosts();
+            renderMyPosts();
+
+            // Formulier leegmaken
+            const jokeInput = document.getElementById("joke-content");
+            const videoTitle = document.getElementById("video-title");
+            const videoUrl = document.getElementById("video-url");
+            const fileInput = document.getElementById("video-file-input");
+            const fileLabel = document.getElementById("video-file-label");
+            if (jokeInput) jokeInput.value = "";
+            if (videoTitle) videoTitle.value = "";
+            if (videoUrl) videoUrl.value = "";
+            if (fileInput) fileInput.value = "";
+            if (fileLabel) fileLabel.textContent = "Klik om een video te kiezen uit je Drive of bestanden";
             window.selectedVideoFile = null;
-            
-            window.showToast("Succesvol geplaatst! 🚀");
-            window.renderPosts();
-            window.renderMyPosts();
+
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove("opacity-60", "cursor-not-allowed");
+            }
+            window.showToast("Je post staat live op Gigglewave! 🎉");
         };
 
-        // Rendering Feed & Cards
-        function createPostCardHTML(post, allowDelete = false) {
-            const uid = window.currentUser ? window.currentUser.uid : '';
-            const isLiked = Array.isArray(post.likedBy) && post.likedBy.includes(uid);
-            const likeCount = Array.isArray(post.likedBy) ? post.likedBy.length : 0;
-            const avatar = post.authorPhoto || `https://placehold.co/120x120/a855f7/ffffff?text=${(post.author || 'G').charAt(0).toUpperCase()}`;
+        // Likes & Verwijderen
+        window.toggleLike = async function(postId) {
+            const post = window.allPosts.find((p) => p.id === postId);
+            if (!post) return;
+            const uid = window.currentUser ? window.currentUser.uid : "guest";
+            if (!Array.isArray(post.likes)) post.likes = [];
 
-            let contentHTML = '';
-            if (post.type === 'video') {
-                if (post.videoSource === 'uploaded') {
-                    contentHTML = `
-                        <div class="mb-3 font-medium text-gray-800 flex items-center gap-2">
-                            <span class="bg-pink-100 text-pink-700 text-xs font-bold px-2.5 py-0.5 rounded-full"><i class="fa-solid fa-film mr-1"></i> Video</span>
-                            <span>${escapeHTML(post.content)}</span>
-                        </div>
-                        <div class="relative w-full overflow-hidden rounded-xl bg-black shadow-inner">
-                            <video controls playsinline preload="metadata" class="w-full max-h-96 mx-auto rounded-xl">
-                                <source src="${post.videoUrl}">
-                                Je browser ondersteunt deze video niet.
-                            </video>
+            const alreadyLiked = post.likes.includes(uid);
+            if (alreadyLiked) {
+                post.likes = post.likes.filter((id) => id !== uid);
+            } else {
+                post.likes.push(uid);
+            }
+
+            saveLocalPosts();
+            renderPosts();
+            renderMyPosts();
+
+            if (useFirestore && db && !postId.startsWith("sample-")) {
+                try {
+                    const postRef = doc(db, "artifacts", appId, "public", "data", "posts", postId);
+                    await updateDoc(postRef, {
+                        likes: alreadyLiked ? arrayRemove(uid) : arrayUnion(uid)
+                    });
+                } catch (err) {
+                    console.warn("Like kon niet in Firestore worden bijgewerkt:", err);
+                }
+            }
+        };
+
+        window.deletePost = async function(postId) {
+            window.allPosts = window.allPosts.filter((p) => p.id !== postId);
+            saveLocalPosts();
+            renderPosts();
+            renderMyPosts();
+            window.showToast("Post verwijderd.");
+
+            if (useFirestore && db && !postId.startsWith("sample-")) {
+                try {
+                    await deleteDoc(doc(db, "artifacts", appId, "public", "data", "posts", postId));
+                } catch (err) {
+                    console.warn("Kon post niet uit Firestore verwijderen:", err);
+                }
+            }
+        };
+
+        // Kaarten renderen
+        function createPostCardHTML(post, showDeleteBtn = false) {
+            const uid = window.currentUser ? window.currentUser.uid : "guest";
+            const likesArr = Array.isArray(post.likes) ? post.likes : [];
+            const isLiked = likesArr.includes(uid);
+            const isOwner = post.authorId === uid;
+            const avatar = window.escapeHTML(post.authorAvatar || DEFAULT_AVATAR);
+            const author = window.escapeHTML(post.authorName || "Anonieme Giechelaar");
+
+            let bodyHTML = "";
+            if (post.type === "video") {
+                const title = window.escapeHTML(post.title || "Grappige video");
+                if (post.videoSource === "upload" && post.videoUrl) {
+                    bodyHTML = `
+                        <h3 class="font-bold text-gray-800 text-lg mb-3">${title}</h3>
+                        <div class="rounded-xl overflow-hidden bg-black border border-gray-200">
+                            <video controls playsinline preload="metadata" class="w-full max-h-96 mx-auto" src="${window.escapeHTML(post.videoUrl)}"></video>
                         </div>
                     `;
-                } else {
-                    const ytId = extractYouTubeID(post.videoUrl);
-                    contentHTML = `
-                        <div class="mb-3 font-medium text-gray-800">${escapeHTML(post.content)}</div>
-                        <div class="relative w-full overflow-hidden rounded-xl bg-gray-100" style="padding-top: 56.25%;">
-                            <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/${ytId}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                } else if (post.youtubeId) {
+                    bodyHTML = `
+                        <h3 class="font-bold text-gray-800 text-lg mb-3">${title}</h3>
+                        <div class="relative w-full pt-[56.25%] rounded-xl overflow-hidden bg-black shadow-inner">
+                            <iframe class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/${window.escapeHTML(post.youtubeId)}" title="${title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                         </div>
                     `;
                 }
             } else {
-                contentHTML = `<p class="text-gray-800 text-lg whitespace-pre-wrap leading-relaxed">${escapeHTML(post.content)}</p>`;
+                const safeContent = window.escapeHTML(post.content || "").replace(/\n/g, "<br>");
+                bodyHTML = `
+                    <p class="text-gray-800 text-base sm:text-lg leading-relaxed whitespace-pre-line">${safeContent}</p>
+                `;
             }
 
-            const deleteBtnHTML = (allowDelete || post.authorId === uid) ? `
-                <button onclick="deletePost('${post.id}')" class="text-gray-400 hover:text-red-500 p-2 rounded-full hover:bg-red-50 transition" title="Verwijder post">
-                    <i class="fa-solid fa-trash-can text-sm"></i>
-                </button>
-            ` : '';
-
             return `
-                <article class="bg-white rounded-2xl shadow-sm hover:shadow-md transition border border-purple-50 p-5">
-                    <div class="flex items-center justify-between mb-3">
+                <article class="bg-white rounded-2xl shadow-sm hover:shadow-md transition border border-purple-100 p-5">
+                    <div class="flex items-center justify-between gap-3 mb-3">
                         <div class="flex items-center gap-3">
-                            <img src="${avatar}" onerror="this.src='https://placehold.co/120x120/a855f7/ffffff?text=G'" alt="${escapeHTML(post.author)}" class="w-10 h-10 rounded-full object-cover border border-purple-100">
+                            <img src="${avatar}" onerror="this.src='${DEFAULT_AVATAR}'" alt="${author}" class="w-10 h-10 rounded-full object-cover border border-purple-200">
                             <div>
-                                <h4 class="font-bold text-gray-800 text-sm">${escapeHTML(post.author || 'Anonieme Giechelaar')}</h4>
-                                <span class="text-xs text-gray-400">${timeAgo(post.timestamp)}</span>
+                                <div class="font-bold text-gray-800 text-sm">${author}</div>
+                                <div class="text-xs text-gray-400 flex items-center gap-1.5">
+                                    <span>${window.timeAgo(post.createdAt)}</span>
+                                    <span>•</span>
+                                    <span class="text-purple-500 font-medium">${post.type === "video" ? "🎬 Video" : "😂 Mop"}</span>
+                                </div>
                             </div>
                         </div>
-                        ${deleteBtnHTML}
+                        ${(showDeleteBtn || isOwner) ? `
+                            <button onclick="deletePost('${window.escapeHTML(post.id)}')" class="text-gray-400 hover:text-red-500 hover:bg-red-50 p-2 rounded-full transition" title="Verwijderen">
+                                <i class="fa-solid fa-trash-can text-sm"></i>
+                            </button>
+                        ` : ""}
                     </div>
+
                     <div class="mb-4">
-                        ${contentHTML}
+                        ${bodyHTML}
                     </div>
-                    <div class="flex items-center justify-between pt-3 border-t border-gray-100">
-                        <button onclick="toggleLike('${post.id}')" class="flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-semibold transition ${isLiked ? 'bg-pink-100 text-pink-600' : 'bg-gray-50 text-gray-600 hover:bg-pink-50 hover:text-pink-600'}">
-                            <i class="fa-${isLiked ? 'solid' : 'regular'} fa-face-laugh-squint text-base"></i>
-                            <span>${likeCount}</span>
+
+                    <div class="pt-3 border-t border-gray-100 flex items-center justify-between">
+                        <button onclick="toggleLike('${window.escapeHTML(post.id)}')" class="flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-bold transition ${isLiked ? "bg-pink-100 text-pink-600" : "bg-gray-100 hover:bg-pink-50 text-gray-600 hover:text-pink-600"}">
+                            <i class="fa-solid fa-face-laugh-squint text-base"></i>
+                            <span>Haha! (${likesArr.length})</span>
                         </button>
-                        <span class="text-xs text-gray-400 uppercase font-semibold tracking-wider">
-                            ${post.type === 'video' ? 'Video' : 'Grap'}
-                        </span>
                     </div>
                 </article>
             `;
         }
 
         window.renderPosts = function() {
-            const feed = document.getElementById('posts-feed');
-            if (!feed) return;
+            const feedEl = document.getElementById("posts-feed");
+            const sortSelect = document.getElementById("sort-select");
 
-            let filtered = [...window.allPosts];
-            if (window.currentFilter !== 'all') {
-                filtered = filtered.filter(p => p.type === window.currentFilter);
-            }
+            if (!feedEl) return;
 
-            const sortVal = document.getElementById('sort-select')?.value || 'newest';
-            if (sortVal === 'popular') {
-                filtered.sort((a, b) => (b.likedBy?.length || 0) - (a.likedBy?.length || 0));
-            } else {
-                filtered.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-            }
+            let filtered = window.allPosts.filter((p) => {
+                if (window.currentFilter === "all") return true;
+                return p.type === window.currentFilter;
+            });
+
+            const sortMode = sortSelect ? sortSelect.value : "newest";
+            filtered.sort((a, b) => {
+                if (sortMode === "popular") {
+                    const likesA = Array.isArray(a.likes) ? a.likes.length : 0;
+                    const likesB = Array.isArray(b.likes) ? b.likes.length : 0;
+                    return likesB - likesA;
+                }
+                return (b.createdAt || 0) - (a.createdAt || 0);
+            });
 
             if (filtered.length === 0) {
-                feed.innerHTML = `
-                    <div class="text-center py-12 bg-white rounded-2xl border border-dashed border-gray-200 text-gray-400">
-                        <i class="fa-regular fa-face-smile-wink text-4xl mb-2 text-purple-300"></i>
-                        <p>Nog geen grappen of video's gevonden. Plaats als eerste iets leuks!</p>
+                feedEl.innerHTML = `
+                    <div class="bg-white rounded-2xl p-8 text-center border border-purple-100 text-gray-500">
+                        <i class="fa-solid fa-face-smile-wink text-4xl text-purple-300 mb-3"></i>
+                        <p class="font-semibold">Nog geen posts in deze categorie!</p>
+                        <p class="text-xs mt-1">Wees de eerste en deel hierboven een leuke grap of video.</p>
                     </div>
                 `;
                 return;
             }
 
-            feed.innerHTML = filtered.map(p => createPostCardHTML(p, false)).join('');
+            feedEl.innerHTML = filtered.map((post) => createPostCardHTML(post, false)).join("");
         };
 
         window.renderMyPosts = function() {
-            const feed = document.getElementById('my-posts-feed');
-            const countBadge = document.getElementById('my-posts-count');
-            if (!feed) return;
+            const myFeed = document.getElementById("my-posts-feed");
+            const countBadge = document.getElementById("my-posts-count");
+            const uid = window.currentUser ? window.currentUser.uid : "guest";
+            const mine = window.allPosts
+                .filter((p) => p.authorId === uid)
+                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
-            const uid = window.currentUser ? window.currentUser.uid : '';
-            const myPosts = window.allPosts
-                .filter(p => p.authorId === uid)
-                .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            if (countBadge) countBadge.textContent = mine.length;
+            if (!myFeed) return;
 
-            if (countBadge) countBadge.innerText = myPosts.length;
-
-            if (myPosts.length === 0) {
-                feed.innerHTML = `
-                    <div class="text-center py-8 bg-white rounded-2xl border border-dashed border-gray-200 text-gray-400 text-sm">
-                        Je hebt nog geen eigen grappen of video's geplaatst.
+            if (mine.length === 0) {
+                myFeed.innerHTML = `
+                    <div class="bg-white rounded-2xl p-6 text-center border border-purple-100 text-gray-500 text-sm">
+                        Je hebt zelf nog geen grappen of video's geplaatst. Ga naar de Feed om je eerste post te delen!
                     </div>
                 `;
                 return;
             }
 
-            feed.innerHTML = myPosts.map(p => createPostCardHTML(p, true)).join('');
+            myFeed.innerHTML = mine.map((post) => createPostCardHTML(post, true)).join("");
         };
 
-        window.toggleLike = async function(postId) {
-            if (!window.currentUser) return;
-            
-            const postIndex = window.allPosts.findIndex(p => p.id === postId);
-            if (postIndex === -1) return;
+        // Profiel & Accountbeheer
+        function isUserLoggedInWithGoogle() {
+            if (!window.currentUser) return false;
+            return !window.currentUser.isAnonymous || window.isSimulatedGoogleLogin;
+        }
 
-            const post = window.allPosts[postIndex];
-            const uid = window.currentUser.uid;
-            const userIndex = post.likedBy.indexOf(uid);
-            const addingLike = userIndex === -1;
+        function updateProfileUI() {
+            const name = window.userProfile.name || "Anonieme Giechelaar";
+            const avatar = window.userProfile.avatar || DEFAULT_AVATAR;
+            const loggedIn = isUserLoggedInWithGoogle();
 
-            if (addingLike) {
-                post.likedBy.push(uid);
-            } else {
-                post.likedBy.splice(userIndex, 1);
-            }
+            const navAvatar = document.getElementById("nav-avatar");
+            const navUsername = document.getElementById("nav-username");
+            const navLoginBtn = document.getElementById("nav-google-btn");
+            const navLogoutBtn = document.getElementById("nav-logout-btn");
 
-            saveLocalPosts();
-            window.renderPosts();
-            if (window.currentView === 'profile') {
-                window.renderMyPosts();
-            }
-
-            if (useFirestore && !postId.startsWith('demo-')) {
-                try {
-                    const postRef = doc(db, 'artifacts', appId, 'public', 'data', 'posts', postId);
-                    await updateDoc(postRef, {
-                        likedBy: addingLike ? arrayUnion(uid) : arrayRemove(uid)
-                    });
-                } catch (err) {
-                    console.warn("Like kon niet naar Firestore worden geschreven:", err.message);
-                }
-            }
-        };
-
-        window.deletePost = async function(postId) {
-            window.allPosts = window.allPosts.filter(p => p.id !== postId);
-            saveLocalPosts();
-            window.renderPosts();
-            window.renderMyPosts();
-
-            if (useFirestore && !postId.startsWith('demo-')) {
-                try {
-                    const postRef = doc(db, 'artifacts', appId, 'public', 'data', 'posts', postId);
-                    await deleteDoc(postRef);
-                } catch (err) {
-                    console.warn("Post kon niet uit Firestore worden verwijderd:", err.message);
-                }
-            }
-            window.showToast("Post verwijderd.");
-        };
-
-        // Profile & Auth UI
-        window.updateAuthUI = function() {
-            const name = window.userProfile.displayName || 'Anonieme Giechelaar';
-            const avatar = window.userProfile.photoURL || `https://placehold.co/120x120/a855f7/ffffff?text=${name.charAt(0).toUpperCase()}`;
-            const isGoogleConnected = (window.currentUser && !window.currentUser.isAnonymous) || window.isSimulatedGoogleLogin;
-
-            const navAvatar = document.getElementById('nav-avatar');
-            const navName = document.getElementById('nav-username');
-            const navGoogleBtn = document.getElementById('nav-google-btn');
-            const navLogoutBtn = document.getElementById('nav-logout-btn');
             if (navAvatar) navAvatar.src = avatar;
-            if (navName) navName.innerText = name;
-            if (navGoogleBtn) {
-                if (isGoogleConnected) {
-                    navGoogleBtn.classList.add('hidden');
+            if (navUsername) navUsername.textContent = name;
+            if (navLoginBtn && navLogoutBtn) {
+                if (loggedIn) {
+                    navLoginBtn.classList.add("hidden");
+                    navLogoutBtn.classList.remove("hidden");
                 } else {
-                    navGoogleBtn.classList.remove('hidden');
-                }
-            }
-            if (navLogoutBtn) {
-                if (isGoogleConnected) {
-                    navLogoutBtn.classList.remove('hidden');
-                } else {
-                    navLogoutBtn.classList.add('hidden');
+                    navLoginBtn.classList.remove("hidden");
+                    navLogoutBtn.classList.add("hidden");
                 }
             }
 
-            const profPreview = document.getElementById('profile-avatar-preview');
-            const profTitle = document.getElementById('profile-display-title');
-            const profNameInput = document.getElementById('profile-name-input');
-            const profAvatarUrl = document.getElementById('profile-avatar-url');
-            const profBadge = document.getElementById('profile-account-badge');
-            const btnProfLogin = document.getElementById('btn-profile-google-login');
-            const btnProfLogout = document.getElementById('btn-profile-logout');
+            const profPreview = document.getElementById("profile-avatar-preview");
+            const profTitle = document.getElementById("profile-display-title");
+            const profBadge = document.getElementById("profile-account-badge");
+            const profNameInput = document.getElementById("profile-name-input");
+            const profUrlInput = document.getElementById("profile-avatar-url");
+            const profGoogleBtn = document.getElementById("btn-profile-google-login");
+            const profLogoutBtn = document.getElementById("btn-profile-logout");
+            const phoneToggle = document.getElementById("phone-mode-toggle");
 
             if (profPreview) profPreview.src = avatar;
-            if (profTitle) profTitle.innerText = name;
+            if (profTitle) profTitle.textContent = name;
             if (profNameInput) profNameInput.value = name;
-            if (profAvatarUrl) profAvatarUrl.value = window.userProfile.photoURL || '';
+            if (profUrlInput) profUrlInput.value = avatar === DEFAULT_AVATAR ? "" : avatar;
+            if (phoneToggle) phoneToggle.checked = !!window.userProfile.phoneMode;
 
             if (profBadge) {
-                if (isGoogleConnected) {
-                    profBadge.innerHTML = `<i class="fa-brands fa-google text-red-500"></i> Google Account gekoppeld`;
-                    profBadge.className = 'inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-full bg-green-100 text-green-700';
+                if (loggedIn) {
+                    profBadge.className = "inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-full bg-green-100 text-green-700";
+                    profBadge.innerHTML = `<i class="fa-brands fa-google"></i> Ingelogd met Google`;
                 } else {
+                    profBadge.className = "inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-600";
                     profBadge.innerHTML = `<i class="fa-solid fa-user-secret"></i> Gast-account`;
-                    profBadge.className = 'inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-600';
                 }
             }
 
-            if (btnProfLogin && btnProfLogout) {
-                if (isGoogleConnected) {
-                    btnProfLogin.classList.add('hidden');
-                    btnProfLogout.classList.remove('hidden');
+            if (profGoogleBtn && profLogoutBtn) {
+                if (loggedIn) {
+                    profGoogleBtn.classList.add("hidden");
+                    profLogoutBtn.classList.remove("hidden");
                 } else {
-                    btnProfLogin.classList.remove('hidden');
-                    btnProfLogout.classList.add('hidden');
+                    profGoogleBtn.classList.remove("hidden");
+                    profLogoutBtn.classList.add("hidden");
                 }
             }
+
+            applyPhoneMode(!!window.userProfile.phoneMode);
+        }
+
+        function applyPhoneMode(enabled) {
+            if (enabled) {
+                document.body.classList.add("phone-mode");
+            } else {
+                document.body.classList.remove("phone-mode");
+            }
+        }
+
+        window.togglePhoneMode = async function(checked) {
+            window.userProfile.phoneMode = !!checked;
+            applyPhoneMode(window.userProfile.phoneMode);
+            await persistUserProfile();
+            window.showToast(checked ? "Telefoonstand ingeschakeld 📱" : "Telefoonstand uitgeschakeld 🖥️");
         };
 
         window.previewAvatarUrl = function(url) {
-            const preview = document.getElementById('profile-avatar-preview');
-            const fallback = `https://placehold.co/120x120/a855f7/ffffff?text=${window.userProfile.displayName.charAt(0).toUpperCase()}`;
-            preview.src = url.trim() || fallback;
+            const preview = document.getElementById("profile-avatar-preview");
+            if (preview) {
+                preview.src = url && url.trim() ? url.trim() : DEFAULT_AVATAR;
+            }
         };
 
         window.handleAvatarUpload = function(event) {
-            const file = event.target.files[0];
+            const file = event.target.files && event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
             reader.onload = function(e) {
                 const img = new Image();
                 img.onload = function() {
-                    const canvas = document.createElement('canvas');
+                    const canvas = document.createElement("canvas");
                     const maxSize = 180;
                     let w = img.width;
                     let h = img.height;
                     if (w > h) {
-                        if (w > maxSize) { h *= maxSize / w; w = maxSize; }
+                        if (w > maxSize) {
+                            h = Math.round((h * maxSize) / w);
+                            w = maxSize;
+                        }
                     } else {
-                        if (h > maxSize) { w *= maxSize / h; h = maxSize; }
+                        if (h > maxSize) {
+                            w = Math.round((w * maxSize) / h);
+                            h = maxSize;
+                        }
                     }
                     canvas.width = w;
                     canvas.height = h;
-                    const ctx = canvas.getContext('2d');
+                    const ctx = canvas.getContext("2d");
                     ctx.drawImage(img, 0, 0, w, h);
-                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.8);
-                    document.getElementById('profile-avatar-url').value = compressedDataUrl;
-                    document.getElementById('profile-avatar-preview').src = compressedDataUrl;
-                    window.showToast("Profielfoto klaar! Klik op 'Wijzigingen Opslaan'.");
+                    const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.82);
+                    const preview = document.getElementById("profile-avatar-preview");
+                    const urlInput = document.getElementById("profile-avatar-url");
+                    if (preview) preview.src = compressedDataUrl;
+                    if (urlInput) urlInput.value = compressedDataUrl;
+                    window.showToast("Profielfoto gekozen! Klik op 'Wijzigingen Opslaan'.");
                 };
                 img.src = e.target.result;
             };
             reader.readAsDataURL(file);
         };
 
+        async function persistUserProfile() {
+            const uid = window.currentUser ? window.currentUser.uid : "guest";
+            try {
+                localStorage.setItem("gw_profile_" + uid, JSON.stringify(window.userProfile));
+            } catch (e) {
+                console.warn("Kon profiel niet lokaal opslaan:", e);
+            }
+            if (useFirestore && db && window.currentUser) {
+                try {
+                    const profRef = doc(db, "artifacts", appId, "users", uid, "profile", "settings");
+                    await setDoc(profRef, window.userProfile, { merge: true });
+                } catch (err) {
+                    console.warn("Kon profiel niet in Firestore opslaan:", err);
+                }
+            }
+        }
+
+        async function loadUserProfileFromDatabase(user) {
+            if (!user) return;
+            const uid = user.uid;
+            let loaded = null;
+
+            try {
+                const localRaw = localStorage.getItem("gw_profile_" + uid);
+                if (localRaw) loaded = JSON.parse(localRaw);
+            } catch (e) {}
+
+            if (useFirestore && db) {
+                try {
+                    const profRef = doc(db, "artifacts", appId, "users", uid, "profile", "settings");
+                    const snap = await getDoc(profRef);
+                    if (snap.exists()) {
+                        loaded = { ...(loaded || {}), ...snap.data() };
+                    }
+                } catch (err) {
+                    console.warn("Kon profiel niet uit Firestore laden:", err);
+                }
+            }
+
+            window.userProfile = {
+                name: (loaded && loaded.name) || user.displayName || "Anonieme Giechelaar",
+                avatar: (loaded && loaded.avatar) || user.photoURL || DEFAULT_AVATAR,
+                phoneMode: !!(loaded && loaded.phoneMode)
+            };
+
+            updateProfileUI();
+        }
+
+        window.saveProfile = async function() {
+            const nameInput = document.getElementById("profile-name-input");
+            const urlInput = document.getElementById("profile-avatar-url");
+            const newName = nameInput ? nameInput.value.trim() : "";
+            const newAvatar = urlInput ? urlInput.value.trim() : "";
+
+            window.userProfile.name = newName || "Anonieme Giechelaar";
+            window.userProfile.avatar = newAvatar || DEFAULT_AVATAR;
+
+            await persistUserProfile();
+            updateProfileUI();
+            window.showToast("Profielgegevens opgeslagen! ✅");
+        };
+
+        // Google Inloggen & Uitloggen
         window.loginWithGoogle = async function() {
             if (useFirestore && auth) {
                 try {
                     const provider = new GoogleAuthProvider();
                     const result = await signInWithPopup(auth, provider);
-                    window.currentUser = result.user;
-                    window.isSimulatedGoogleLogin = false;
-                    await loadUserProfileFromDatabase(result.user);
-                    await fetchPostsFromDatabase();
-                    window.showToast(`Welkom terug, ${window.userProfile.displayName}! 🎉`);
-                    return;
+                    if (result && result.user) {
+                        window.currentUser = result.user;
+                        window.isSimulatedGoogleLogin = false;
+                        await loadUserProfileFromDatabase(result.user);
+                        renderMyPosts();
+                        window.showToast("Ingelogd met Google! Welkom " + window.userProfile.name);
+                        return;
+                    }
                 } catch (err) {
-                    console.warn("Google pop-up niet beschikbaar op dit domein, ingebouwd venster geopend:", err.code);
+                    console.warn("Google popup fallback geactiveerd:", err.code || err.message);
                 }
             }
-            document.getElementById('google-sim-modal').classList.remove('hidden');
+            const modal = document.getElementById("google-sim-modal");
+            if (modal) modal.classList.remove("hidden");
         };
 
         window.closeGoogleSimModal = function() {
-            document.getElementById('google-sim-modal').classList.add('hidden');
+            const modal = document.getElementById("google-sim-modal");
+            if (modal) modal.classList.add("hidden");
         };
 
         window.confirmSimulatedGoogleLogin = async function() {
-            const nameInput = document.getElementById('sim-google-name').value.trim();
-            const emailInput = document.getElementById('sim-google-email').value.trim();
-            const displayName = nameInput || (emailInput ? emailInput.split('@')[0] : 'Google Gebruiker');
+            const nameEl = document.getElementById("sim-google-name");
+            const emailEl = document.getElementById("sim-google-email");
+            const name = nameEl && nameEl.value.trim() ? nameEl.value.trim() : "Google Gebruiker";
+            const email = emailEl && emailEl.value.trim() ? emailEl.value.trim() : "gebruiker@gmail.com";
 
+            const uid = window.currentUser ? window.currentUser.uid : "google-user";
             window.isSimulatedGoogleLogin = true;
-            if (window.currentUser) {
-                window.currentUser.isAnonymous = false;
-                localStorage.setItem('gw_sim_google_' + window.currentUser.uid, 'true');
+            localStorage.setItem("gw_sim_google_" + uid, "true");
+
+            window.userProfile.name = name;
+            if (window.userProfile.avatar === DEFAULT_AVATAR) {
+                const initials = encodeURIComponent(name.substring(0, 2).toUpperCase());
+                window.userProfile.avatar = `https://placehold.co/120x120/9333ea/ffffff?text=${initials}`;
             }
 
-            window.userProfile.displayName = displayName;
-            if (!window.userProfile.photoURL) {
-                window.userProfile.photoURL = `https://placehold.co/120x120/ec4899/ffffff?text=${displayName.charAt(0).toUpperCase()}`;
-            }
-
-            await saveUserProfileToDatabase();
-
+            await persistUserProfile();
+            updateProfileUI();
             window.closeGoogleSimModal();
-            window.updateAuthUI();
-            window.showToast(`Welkom terug, ${displayName}! 🎉`);
+            window.showToast(`Ingelogd als ${name} (${email})`);
         };
 
         window.logoutUser = async function() {
-            window.isSimulatedGoogleLogin = false;
-            if (window.currentUser) {
-                localStorage.removeItem('gw_sim_google_' + window.currentUser.uid);
+            const uid = window.currentUser ? window.currentUser.uid : null;
+            if (uid) {
+                localStorage.removeItem("gw_sim_google_" + uid);
             }
+            window.isSimulatedGoogleLogin = false;
+
             if (useFirestore && auth) {
                 try {
                     await signOut(auth);
-                } catch (e) {}
+                    await signInAnonymously(auth);
+                } catch (err) {
+                    console.warn("Uitloggen via Firebase Auth:", err);
+                }
             }
+
             window.userProfile = {
-                displayName: 'Anonieme Giechelaar',
-                photoURL: '',
+                name: "Anonieme Giechelaar",
+                avatar: DEFAULT_AVATAR,
                 phoneMode: false
             };
-            applyPhoneMode(false);
-            window.updateAuthUI();
+            updateProfileUI();
+            renderMyPosts();
             window.showToast("Je bent uitgelogd.");
         };
 
-        window.applyPhoneMode = function(enabled) {
-            const toggle = document.getElementById('phone-mode-toggle');
-            if (toggle) toggle.checked = enabled;
-            if (enabled) {
-                document.body.classList.add('phone-mode');
-            } else {
-                document.body.classList.remove('phone-mode');
-            }
-        };
-
-        window.togglePhoneMode = async function(enabled) {
-            window.userProfile.phoneMode = enabled;
-            applyPhoneMode(enabled);
-            await saveUserProfileToDatabase();
-            window.showToast(enabled ? "Telefoonstand ingeschakeld 📱" : "Telefoonstand uitgeschakeld 💻");
-        };
-
-        window.saveProfile = async function() {
-            const newName = document.getElementById('profile-name-input').value.trim();
-            const newPhoto = document.getElementById('profile-avatar-url').value.trim();
-
-            if (!newName) {
-                window.showToast("Vul een geldige weergavenaam in.");
-                return;
-            }
-
-            window.userProfile.displayName = newName;
-            window.userProfile.photoURL = newPhoto;
-
-            await saveUserProfileToDatabase();
-
-            if (window.currentUser) {
-                const updatedAvatar = newPhoto || `https://placehold.co/120x120/a855f7/ffffff?text=${newName.charAt(0).toUpperCase()}`;
-                for (const post of window.allPosts) {
-                    if (post.authorId === window.currentUser.uid) {
-                        post.author = newName;
-                        post.authorPhoto = updatedAvatar;
-                        if (useFirestore && !post.id.startsWith('demo-')) {
-                            try {
-                                const postRef = doc(db, 'artifacts', appId, 'public', 'data', 'posts', post.id);
-                                await updateDoc(postRef, { author: newName, authorPhoto: updatedAvatar });
-                            } catch (e) {}
-                        }
-                    }
-                }
-                saveLocalPosts();
-            }
-
-            window.updateAuthUI();
-            window.renderPosts();
-            window.showToast("Profiel succesvol opgeslagen! ✅");
-        };
-
+        // Account Verwijderen Modal
         window.openDeleteModal = function() {
-            document.getElementById('delete-modal').classList.remove('hidden');
+            const modal = document.getElementById("delete-modal");
+            if (modal) modal.classList.remove("hidden");
         };
 
         window.closeDeleteModal = function() {
-            document.getElementById('delete-modal').classList.add('hidden');
+            const modal = document.getElementById("delete-modal");
+            if (modal) modal.classList.add("hidden");
         };
 
         window.confirmDeleteAccount = async function() {
-            if (window.currentUser) {
-                const uid = window.currentUser.uid;
-                const userPosts = window.allPosts.filter(p => p.authorId === uid);
-                window.allPosts = window.allPosts.filter(p => p.authorId !== uid);
-                saveLocalPosts();
+            const uid = window.currentUser ? window.currentUser.uid : "guest";
+            window.allPosts = window.allPosts.filter((p) => p.authorId !== uid);
+            saveLocalPosts();
 
-                if (useFirestore) {
-                    for (const p of userPosts) {
-                        try {
-                            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'posts', p.id));
-                        } catch (e) {}
-                    }
-                    try {
-                        await deleteDoc(doc(db, 'artifacts', appId, 'users', uid, 'profile', 'settings'));
-                    } catch (e) {}
+            localStorage.removeItem("gw_profile_" + uid);
+            localStorage.removeItem("gw_sim_google_" + uid);
+            window.isSimulatedGoogleLogin = false;
+
+            if (useFirestore && db && window.currentUser) {
+                try {
+                    await deleteDoc(doc(db, "artifacts", appId, "users", uid, "profile", "settings"));
+                } catch (err) {
+                    console.warn("Kon profiel niet uit Firestore verwijderen:", err);
                 }
-
-                localStorage.removeItem('gw_profile_' + uid);
-                localStorage.removeItem('gw_sim_google_' + uid);
-                localStorage.removeItem(LOCAL_USER_KEY);
             }
 
-            window.currentUser = null;
-            window.isSimulatedGoogleLogin = false;
             window.userProfile = {
-                displayName: 'Anonieme Giechelaar',
-                photoURL: '',
+                name: "Anonieme Giechelaar",
+                avatar: DEFAULT_AVATAR,
                 phoneMode: false
             };
-            applyPhoneMode(false);
 
             window.closeDeleteModal();
-            activateLocalFallback();
-            window.switchView('frontpage');
-            window.showToast("Je account en alle geplaatste grappen zijn verwijderd.");
+            updateProfileUI();
+            renderPosts();
+            renderMyPosts();
+            window.switchView("frontpage");
+            window.showToast("Je account en geplaatste grappen zijn verwijderd.");
         };
+
+        function activateLocalFallback() {
+            if (!window.currentUser) {
+                let savedUid = localStorage.getItem(LOCAL_USER_KEY);
+                if (!savedUid) {
+                    savedUid = "local-" + Math.random().toString(36).substring(2, 10);
+                    localStorage.setItem(LOCAL_USER_KEY, savedUid);
+                }
+                window.currentUser = { uid: savedUid, isAnonymous: true };
+            }
+            window.isSimulatedGoogleLogin = localStorage.getItem("gw_sim_google_" + window.currentUser.uid) === "true";
+            loadUserProfileFromDatabase(window.currentUser);
+            loadLocalPosts();
+        }
+
+        // App initialiseren
+        async function initApp() {
+            // Toon direct de voorpagina en lokale posts zodat de gebruiker nooit hoeft te wachten
+            loadLocalPosts();
+            updateProfileUI();
+
+            if (!useFirestore || !auth) {
+                activateLocalFallback();
+                return;
+            }
+
+            onAuthStateChanged(auth, async (user) => {
+                if (user) {
+                    window.currentUser = user;
+                    window.isSimulatedGoogleLogin = localStorage.getItem("gw_sim_google_" + user.uid) === "true";
+                    await loadUserProfileFromDatabase(user);
+                    await fetchPostsFromDatabase();
+                } else {
+                    try {
+                        await signInAnonymously(auth);
+                    } catch (authErr) {
+                        console.warn("Anoniem inloggen mislukt, lokale modus actief:", authErr);
+                        activateLocalFallback();
+                    }
+                }
+            });
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", initApp);
+        } else {
+            initApp();
+        }
     </script>
 </body>
 </html>
