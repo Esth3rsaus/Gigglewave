@@ -10,8 +10,8 @@ Nederlandse Meme- & Humor-pagina's op Instagram of TikTok, wil dat volgers onder
 - [M) Uitleg en samenwerking](https://github.com/Esth3rsaus/Gigglewave/issues/16)
 
 ## Zo gebruik je het
-1. [Waar begin je?]
-2. [Wat doe je en wat zie je daarna?]
+1. Log in of maak een acount aan, de knop staat rechts boven.
+2. Vertel een grap of deel je eerste video.
 
 ## Code en demo
 - [Broncode](https://github.com/TEAM/REPO)
