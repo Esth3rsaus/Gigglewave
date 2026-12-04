@@ -15,5 +15,5 @@ Nederlandse Meme- & Humor-pagina's op Instagram of TikTok, wil dat volgers onder
 
 ## Code en demo
 - [Broncode](https://github.com/TEAM/REPO)
-- [Open de demo](https://JULLIE-DEMO)
+- [Open de demo]([https://JULLIE-DEMO](https://esth3rsaus.github.io/Gigglewave/))
 
