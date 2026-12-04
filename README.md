@@ -1,4 +1,4 @@
-# [Gigglewave]
+# Gigglewave
 
 ## Klantwens
 Nederlandse Meme- & Humor-pagina's op Instagram of TikTok, wil dat volgers onderling meme's kunnen delen
