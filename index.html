@@ -13,17 +13,14 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
+            background-color: #faf5ff;
             transition: all 0.3s ease;
         }
         .brand-font {
             font-family: 'Fredoka', sans-serif;
         }
         .wave-bg {
-            background: linear-gradient(135deg, #9333ea 0%, #ec4899 100%);
-        }
-        .nav-gradient {
-            background: linear-gradient(90deg, #9333ea 0%, #c026d3 50%, #ec4899 100%);
+            background: linear-gradient(135deg, #9333ea 0%, #ec4899 50%, #f59e0b 100%);
         }
         /* Telefoonstand opmaak */
         body.phone-mode {
@@ -35,7 +32,7 @@
             max-width: 412px;
             min-height: 820px;
             margin: 0 auto;
-            background-color: #f8fafc;
+            background-color: #faf5ff;
             border: 12px solid #111827;
             border-radius: 2.5rem;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
@@ -48,101 +45,76 @@
 <body class="text-gray-800 antialiased">
     <div id="app-shell" class="min-h-screen flex flex-col">
         <!-- Navigatiebalk -->
-        <header class="nav-gradient text-white sticky top-0 z-40 shadow-md">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-2">
+        <header class="bg-white/90 backdrop-blur-md sticky top-0 z-40 border-b border-purple-100 shadow-sm">
+            <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
                 <!-- Logo -->
-                <button onclick="switchView('frontpage')" class="flex items-center gap-2 text-left focus:outline-none group">
-                    <i class="fa-solid fa-water text-xl sm:text-2xl text-white/95 group-hover:scale-105 transition"></i>
-                    <span class="brand-font text-xl sm:text-2xl font-bold text-white tracking-wide">
-                        Gigglewave
-                    </span>
-                    <span class="text-xl sm:text-2xl">😄</span>
+                <button onclick="switchView('frontpage')" class="flex items-center gap-2.5 text-left focus:outline-none group">
+                    <div class="w-10 h-10 rounded-2xl wave-bg flex items-center justify-center text-white shadow-md group-hover:scale-105 transition">
+                        <i class="fa-solid fa-face-laugh-beam text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="brand-font text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-600 via-pink-500 to-amber-500">
+                            Gigglewave
+                        </span>
+                    </div>
                 </button>
 
                 <!-- Navigatie & Account knoppen -->
-                <nav class="flex items-center gap-3 sm:gap-6">
-                    <button id="nav-frontpage" onclick="switchView('frontpage')" class="text-sm sm:text-base font-bold text-white underline underline-offset-8 decoration-2 transition">
-                        Voorpagina
+                <div class="flex items-center gap-2">
+                    <button id="nav-frontpage" onclick="switchView('frontpage')" class="px-3 py-1.5 rounded-full text-sm font-semibold text-purple-600 bg-purple-50 hover:bg-purple-100 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-house"></i>
+                        <span class="hidden sm:inline">Feed</span>
                     </button>
 
-                    <button id="nav-discover" onclick="switchView('discover')" class="text-sm sm:text-base font-medium text-white/90 hover:text-white transition">
-                        Ontdekken
+                    <button id="nav-profile" onclick="switchView('profile')" class="flex items-center gap-2 px-2.5 py-1 rounded-full hover:bg-purple-50 border border-transparent hover:border-purple-100 transition">
+                        <img id="nav-avatar" src="https://placehold.co/120x120/a855f7/ffffff?text=G" onerror="this.src='https://placehold.co/120x120/a855f7/ffffff?text=G'" alt="Avatar" class="w-7 h-7 rounded-full object-cover border border-purple-200">
+                        <span id="nav-username" class="text-sm font-semibold text-gray-700 max-w-[100px] truncate hidden sm:inline">Profiel</span>
                     </button>
 
-                    <button id="nav-profile" onclick="switchView('profile')" class="flex items-center gap-2 text-sm sm:text-base font-medium text-white/90 hover:text-white transition rounded-full px-1.5 py-0.5">
-                        <img id="nav-avatar" src="https://placehold.co/120x120/a855f7/ffffff?text=G" onerror="this.src='https://placehold.co/120x120/a855f7/ffffff?text=G'" alt="Avatar" class="w-7 h-7 rounded-full object-cover border-2 border-white/70">
-                        <span id="nav-username" class="max-w-[95px] truncate hidden sm:inline">Profiel</span>
-                    </button>
-
-                    <button id="nav-google-btn" onclick="loginWithGoogle()" class="flex items-center gap-2 bg-white hover:bg-purple-50 text-purple-700 font-bold px-4 py-1.5 rounded-full shadow-sm transition text-sm">
+                    <button id="nav-google-btn" onclick="loginWithGoogle()" class="flex items-center gap-2 bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold px-3 py-1.5 rounded-full shadow-sm transition text-sm">
                         <i class="fa-brands fa-google text-red-500"></i>
-                        <span>Inloggen</span>
+                        <span class="hidden sm:inline">Inloggen</span>
                     </button>
 
-                    <button id="nav-logout-btn" onclick="logoutUser()" class="hidden flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white border border-white/30 font-semibold px-3.5 py-1.5 rounded-full transition text-sm" title="Uitloggen">
+                    <button id="nav-logout-btn" onclick="logoutUser()" class="hidden flex items-center gap-2 bg-gray-100 hover:bg-red-50 hover:text-red-600 text-gray-700 font-semibold px-3 py-1.5 rounded-full transition text-sm" title="Uitloggen">
                         <i class="fa-solid fa-right-from-bracket"></i>
                         <span class="hidden sm:inline">Uitloggen</span>
                     </button>
-                </nav>
+                </div>
             </div>
         </header>
 
         <!-- Main Container -->
-        <main class="max-w-4xl w-full mx-auto px-4 py-8 flex-1">
-            <!-- VIEW 1: VOORPAGINA (LANDING) -->
-            <div id="view-frontpage" class="space-y-10">
-                <!-- Grote Hero Banner -->
-                <section class="wave-bg rounded-3xl px-6 py-12 sm:px-12 sm:py-16 text-center text-white shadow-xl relative overflow-hidden">
-                    <div class="max-w-2xl mx-auto space-y-5">
-                        <h1 class="brand-font text-4xl sm:text-5xl md:text-6xl font-bold leading-tight tracking-tight">
-                            Dé plek voor een <span class="text-yellow-300">glimlach!</span>
-                        </h1>
-                        <div class="text-5xl sm:text-6xl select-none">😄</div>
-                        <p class="text-white/95 text-base sm:text-lg leading-relaxed max-w-xl mx-auto">
-                            Welkom bij <strong class="font-bold">Gigglewave</strong> 🌊😂. Dit is jouw dagelijkse dosis humor op het internet. Deel je favoriete (of pijnlijkste) moppen, ontdek hilarische video's, en lach samen met de rest van de community.
-                        </p>
-                        <div class="pt-3">
-                            <button onclick="switchView('discover')" class="inline-flex items-center gap-2.5 bg-white text-purple-700 hover:bg-purple-50 font-bold text-base sm:text-lg px-8 py-3.5 rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition">
-                                <span>Begin met Ontdekken!</span>
-                                <span>🚀</span>
-                            </button>
+        <main class="max-w-3xl w-full mx-auto px-4 py-6 flex-1">
+            <!-- VIEW 1: FRONTPAGE / FEED -->
+            <div id="view-frontpage">
+                <!-- Voorpagina Hero Welkomstbanner -->
+                <section id="frontpage-hero" class="wave-bg rounded-3xl p-6 sm:p-8 text-white shadow-lg mb-7 relative overflow-hidden">
+                    <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                        <div class="space-y-2 max-w-lg">
+                            <span class="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-bold px-3 py-1 rounded-full">
+                                <i class="fa-solid fa-sparkles"></i> Deel een lach met iedereen
+                            </span>
+                            <h1 class="brand-font text-3xl sm:text-4xl font-bold leading-tight">
+                                Welkom op Gigglewave! 🌊
+                            </h1>
+                            <p class="text-white/90 text-sm sm:text-base">
+                                De vrolijkste plek voor je allerbeste moppen, droge woordgrappen en hilarische filmpjes.
+                            </p>
+                        </div>
+                        <div class="flex sm:flex-col gap-3 shrink-0">
+                            <div class="bg-white/15 backdrop-blur-sm rounded-2xl px-4 py-2.5 text-center border border-white/20 min-w-[105px]">
+                                <div id="hero-total-posts" class="brand-font text-2xl font-bold">0</div>
+                                <div class="text-xs text-white/85 font-medium">Grappen & Video's</div>
+                            </div>
+                            <div class="bg-white/15 backdrop-blur-sm rounded-2xl px-4 py-2.5 text-center border border-white/20 min-w-[105px]">
+                                <div id="hero-total-likes" class="brand-font text-2xl font-bold">0</div>
+                                <div class="text-xs text-white/85 font-medium">Lachjes uitgedeeld</div>
+                            </div>
                         </div>
                     </div>
                 </section>
 
-                <!-- Drie Feature Kaarten -->
-                <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <!-- Kaart 1: Plaats Moppen -->
-                    <div onclick="goToDiscoverWith('joke', 'newest')" class="bg-white rounded-2xl p-8 text-center shadow-sm hover:shadow-md border border-gray-100 transition cursor-pointer group">
-                        <div class="text-4xl sm:text-5xl mb-4 group-hover:scale-110 transition-transform">🎭</div>
-                        <h2 class="font-bold text-gray-800 text-lg mb-2">Plaats Moppen</h2>
-                        <p class="text-sm text-gray-500 leading-relaxed">
-                            Ben jij de grappigste thuis? Test je materiaal en deel je beste woordgrappen met de hele wereld.
-                        </p>
-                    </div>
-
-                    <!-- Kaart 2: Deel Video's -->
-                    <div onclick="goToDiscoverWith('video', 'newest')" class="bg-white rounded-2xl p-8 text-center shadow-sm hover:shadow-md border border-gray-100 transition cursor-pointer group">
-                        <div class="text-4xl sm:text-5xl mb-4 group-hover:scale-110 transition-transform">📺</div>
-                        <h2 class="font-bold text-gray-800 text-lg mb-2">Deel Video's</h2>
-                        <p class="text-sm text-gray-500 leading-relaxed">
-                            YouTube video gezien waar je stuk om ging? Drop de link en laat anderen meegenieten.
-                        </p>
-                    </div>
-
-                    <!-- Kaart 3: Word een Legende -->
-                    <div onclick="goToDiscoverWith('joke', 'popular')" class="bg-white rounded-2xl p-8 text-center shadow-sm hover:shadow-md border border-gray-100 transition cursor-pointer group">
-                        <div class="text-4xl sm:text-5xl mb-4 group-hover:scale-110 transition-transform">🌟</div>
-                        <h2 class="font-bold text-gray-800 text-lg mb-2">Word een Legende</h2>
-                        <p class="text-sm text-gray-500 leading-relaxed">
-                            Verzamel likes, bouw een vette reputatie op en stijg naar de top van de comedy ranglijst.
-                        </p>
-                    </div>
-                </section>
-            </div>
-
-            <!-- VIEW 2: ONTDEKKEN / COMMUNITY FEED -->
-            <div id="view-discover" class="hidden max-w-3xl mx-auto">
                 <!-- Create Post Card -->
                 <div class="bg-white rounded-2xl shadow-md border border-purple-100 overflow-hidden mb-8">
                     <!-- Tabs -->
@@ -223,7 +195,7 @@
                     </div>
                 </div>
 
-                <!-- Filter & Sorteerbalk -->
+                <!-- Filter & Sorteerbalk op de Voorpagina -->
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                     <div class="flex items-center gap-2">
                         <button id="filter-all" onclick="setFilter('all')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-purple-600 text-white shadow-sm transition">Alles</button>
@@ -236,12 +208,40 @@
                     </select>
                 </div>
 
-                <!-- Algemene Feed -->
+                <!-- Algemene Voorpagina Feed -->
                 <div id="posts-feed" class="space-y-4"></div>
             </div>
 
-            <!-- VIEW 3: PROFIELPAGINA -->
-            <div id="view-profile" class="hidden max-w-3xl mx-auto space-y-6">
+            <!-- VIEW 2: PROFIELPAGINA -->
+            <div id="view-profile" class="hidden space-y-6">
+                <div class="bg-white rounded-2xl shadow-md border border-purple-100 p-6">
+                    <div class="flex flex-col sm:flex-row items-center gap-5 pb-6 border-b border-gray-100">
+                        <div class="relative">
+                            <img id="profile-avatar-preview" src="https://placehold.co/120x120/a855f7/ffffff?text=G" onerror="this.src='https://placehold.co/120x120/a855f7/ffffff?text=G'" alt="Profielfoto" class="w-24 h-24 rounded-full object-cover border-4 border-purple-100 shadow">
+                            <label class="absolute bottom-0 right-0 w-8 h-8 wave-bg text-white rounded-full flex items-center justify-center cursor-pointer shadow hover:scale-105 transition" title="Upload profielfoto">
+                                <i class="fa-solid fa-camera text-xs"></i>
+                                <input type="file" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
+                            </label>
+                        </div>
+                        <div class="text-center sm:text-left flex-1">
+                            <h2 id="profile-display-title" class="text-2xl font-bold text-gray-800 brand-font">Anonieme Giechelaar</h2>
+                            <div class="mt-1">
+                                <span id="profile-account-badge" class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-600">
+                                    <i class="fa-solid fa-user-secret"></i> Gast-account
+                                </span>
+                            </div>
+                        </div>
+                        <div>
+                            <button id="btn-profile-google-login" onclick="loginWithGoogle()" class="flex items-center gap-2 bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold px-4 py-2 rounded-full shadow-sm transition text-sm">
+                                <i class="fa-brands fa-google text-red-500"></i> Inloggen met Google
+                            </button>
+                            <button id="btn-profile-logout" onclick="logoutUser()" class="hidden flex items-center gap-2 bg-gray-100 hover:bg-red-50 hover:text-red-600 text-gray-700 font-semibold px-4 py-2 rounded-full transition text-sm">
+                                <i class="fa-solid fa-right-from-bracket"></i> Uitloggen
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Profielinstellingen -->
                     <div class="pt-5 space-y-4">
                         <div>
                             <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Weergavenaam</label>
@@ -350,7 +350,7 @@
         // Importeer de benodigde Firebase modules
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, arrayUnion, arrayRemove, initializeFirestore, memoryLocalCache } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, arrayUnion, arrayRemove, initializeFirestore, memoryLocalCache } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
         import { getStorage, ref as storageRef, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
 
         // Firebase-configuratie (gigglewave-6d435)
@@ -401,6 +401,24 @@
             avatar: DEFAULT_AVATAR,
             phoneMode: false
         };
+
+        function formatFirebaseErrorDutch(err) {
+            const code = err && err.code ? err.code : "";
+            const msg = err && err.message ? err.message : "Onbekende fout";
+            if (code === "permission-denied" || msg.includes("Missing or insufficient permissions")) {
+                return "Geen schrijfrechten in Firestore (permission-denied). Pas de Firestore Regels aan in je Firebase Console.";
+            }
+            if (code === "not-found" || msg.includes("does not exist")) {
+                return "Cloud Firestore database is nog niet aangemaakt in je Firebase project.";
+            }
+            if (code === "auth/operation-not-allowed" || code === "auth/admin-restricted-operation") {
+                return "Anoniem inloggen staat uit in Firebase Console → Authentication → Sign-in method.";
+            }
+            if (code === "auth/unauthorized-domain") {
+                return "Dit domein staat nog niet bij Authorized Domains in Firebase Authentication.";
+            }
+            return `${code ? code + ": " : ""}${msg}`;
+        }
 
         // Hulpfuncties voor teksten, tijd & YouTube
         window.escapeHTML = function(str) {
@@ -464,40 +482,23 @@
         // Navigatie & Tabs
         window.switchView = function(view) {
             const frontpage = document.getElementById("view-frontpage");
-            const discover = document.getElementById("view-discover");
             const profile = document.getElementById("view-profile");
             const navFront = document.getElementById("nav-frontpage");
-            const navDisc = document.getElementById("nav-discover");
             const navProf = document.getElementById("nav-profile");
 
-            if (frontpage) frontpage.classList.add("hidden");
-            if (discover) discover.classList.add("hidden");
-            if (profile) profile.classList.add("hidden");
-
-            if (navFront) navFront.className = "text-sm sm:text-base font-medium text-white/90 hover:text-white transition";
-            if (navDisc) navDisc.className = "text-sm sm:text-base font-medium text-white/90 hover:text-white transition";
-            if (navProf) navProf.className = "flex items-center gap-2 text-sm sm:text-base font-medium text-white/90 hover:text-white transition rounded-full px-1.5 py-0.5";
-
             if (view === "profile") {
-                if (profile) profile.classList.remove("hidden");
-                if (navProf) navProf.className = "flex items-center gap-2 text-sm sm:text-base font-bold text-white underline underline-offset-8 decoration-2 transition rounded-full px-1.5 py-0.5";
+                frontpage.classList.add("hidden");
+                profile.classList.remove("hidden");
+                navFront.classList.remove("text-purple-600", "bg-purple-50");
+                navFront.classList.add("text-gray-600");
+                navProf.classList.add("bg-purple-50", "border-purple-200");
                 renderMyPosts();
-            } else if (view === "discover") {
-                if (discover) discover.classList.remove("hidden");
-                if (navDisc) navDisc.className = "text-sm sm:text-base font-bold text-white underline underline-offset-8 decoration-2 transition";
-                renderPosts();
             } else {
-                if (frontpage) frontpage.classList.remove("hidden");
-                if (navFront) navFront.className = "text-sm sm:text-base font-bold text-white underline underline-offset-8 decoration-2 transition";
-            }
-        };
-
-        window.goToDiscoverWith = function(tab, sortMode) {
-            window.switchView("discover");
-            window.switchTab(tab);
-            const sortSelect = document.getElementById("sort-select");
-            if (sortSelect && sortMode) {
-                sortSelect.value = sortMode;
+                profile.classList.add("hidden");
+                frontpage.classList.remove("hidden");
+                navFront.classList.add("text-purple-600", "bg-purple-50");
+                navFront.classList.remove("text-gray-600");
+                navProf.classList.remove("bg-purple-50", "border-purple-200");
                 renderPosts();
             }
         };
@@ -666,12 +667,20 @@
                 snapshot.forEach((docSnap) => {
                     fetched.push({ id: docSnap.id, ...docSnap.data() });
                 });
+
                 if (fetched.length > 0) {
                     window.allPosts = fetched;
                     saveLocalPosts();
-                } else if (window.allPosts.length === 0) {
-                    loadLocalPosts();
-                    return;
+                } else {
+                    // Zet direct de voorbeeldgrappen in de database als deze nog leeg is
+                    const samples = getDefaultSamplePosts();
+                    for (const sample of samples) {
+                        try {
+                           await setDoc(doc(db, "artifacts", appId, "public", "data", "posts", sample.id), sample);
+                        } catch(e) {}
+                    }
+                    window.allPosts = samples;
+                    saveLocalPosts();
                 }
                 renderPosts();
                 renderMyPosts();
@@ -833,26 +842,22 @@
                 }
             }
 
-            if (submitBtn) {
-                submitBtn.disabled = true;
-                submitBtn.classList.add("opacity-60");
-            }
-
+            let savedInCloud = false;
             try {
                 if (useFirestore && db) {
                     const docRef = doc(db, "artifacts", appId, "public", "data", "posts", newPost.id);
                     await setDoc(docRef, newPost);
+                    savedInCloud = true;
                 }
             } catch (dbErr) {
-                console.warn("Kon niet direct naar Firestore schrijven, lokaal bewaard:", dbErr);
-                if (newPost.videoSource === "upload") {
-                    window.showPostError("De video kon niet in de database worden opgeslagen: " + (dbErr.message || "onbekende fout"));
-                    if (submitBtn) {
-                        submitBtn.disabled = false;
-                        submitBtn.classList.remove("opacity-60", "cursor-not-allowed");
-                    }
-                    return;
+                console.warn("Kon niet direct naar Firestore schrijven:", dbErr);
+                const dutchErr = formatFirebaseErrorDutch(dbErr);
+                window.showPostError("Niet opgeslagen in Firebase database: " + dutchErr);
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove("opacity-60", "cursor-not-allowed");
                 }
+                return;
             }
 
             window.allPosts.unshift(newPost);
@@ -877,7 +882,7 @@
                 submitBtn.disabled = false;
                 submitBtn.classList.remove("opacity-60", "cursor-not-allowed");
             }
-            window.showToast("Je post staat live op Gigglewave! 🎉");
+            window.showToast(savedInCloud ? "Opgeslagen in Firebase database! 🎉" : "Je post staat live! 🎉");
         };
 
         // Likes & Verwijderen
@@ -906,6 +911,7 @@
                     });
                 } catch (err) {
                     console.warn("Like kon niet in Firestore worden bijgewerkt:", err);
+                    window.showToast("Like niet opgeslagen in Firebase: " + formatFirebaseErrorDutch(err));
                 }
             }
         };
@@ -997,7 +1003,15 @@
 
         window.renderPosts = function() {
             const feedEl = document.getElementById("posts-feed");
+            const heroPosts = document.getElementById("hero-total-posts");
+            const heroLikes = document.getElementById("hero-total-likes");
             const sortSelect = document.getElementById("sort-select");
+
+            if (heroPosts) heroPosts.textContent = window.allPosts.length;
+            if (heroLikes) {
+                const totalLikes = window.allPosts.reduce((sum, p) => sum + (Array.isArray(p.likes) ? p.likes.length : 0), 0);
+                heroLikes.textContent = totalLikes;
+            }
 
             if (!feedEl) return;
 
@@ -1192,6 +1206,7 @@
                     await setDoc(profRef, window.userProfile, { merge: true });
                 } catch (err) {
                     console.warn("Kon profiel niet in Firestore opslaan:", err);
+                    window.showToast("Profiel niet opgeslagen in Firebase: " + formatFirebaseErrorDutch(err));
                 }
             }
         }
@@ -1329,6 +1344,7 @@
 
         window.confirmDeleteAccount = async function() {
             const uid = window.currentUser ? window.currentUser.uid : "guest";
+            const userPosts = window.allPosts.filter((p) => p.authorId === uid && !p.id.startsWith("sample-"));
             window.allPosts = window.allPosts.filter((p) => p.authorId !== uid);
             saveLocalPosts();
 
@@ -1339,8 +1355,11 @@
             if (useFirestore && db && window.currentUser) {
                 try {
                     await deleteDoc(doc(db, "artifacts", appId, "users", uid, "profile", "settings"));
+                    for (const p of userPosts) {
+                        await deleteDoc(doc(db, "artifacts", appId, "public", "data", "posts", p.id));
+                    }
                 } catch (err) {
-                    console.warn("Kon profiel niet uit Firestore verwijderen:", err);
+                    console.warn("Kon gegevens niet volledig uit Firestore verwijderen:", err);
                 }
             }
 
@@ -1358,7 +1377,7 @@
             window.showToast("Je account en geplaatste grappen zijn verwijderd.");
         };
 
-        function activateLocalFallback() {
+        function activateLocalFallback(authError) {
             if (!window.currentUser) {
                 let savedUid = localStorage.getItem(LOCAL_USER_KEY);
                 if (!savedUid) {
@@ -1367,6 +1386,7 @@
                 }
                 window.currentUser = { uid: savedUid, isAnonymous: true };
             }
+
             window.isSimulatedGoogleLogin = localStorage.getItem("gw_sim_google_" + window.currentUser.uid) === "true";
             loadUserProfileFromDatabase(window.currentUser);
             loadLocalPosts();
@@ -1375,6 +1395,7 @@
         // App initialiseren
         async function initApp() {
             // Toon direct de voorpagina en lokale posts zodat de gebruiker nooit hoeft te wachten
+            window.switchView("frontpage");
             loadLocalPosts();
             updateProfileUI();
 
@@ -1394,7 +1415,8 @@
                         await signInAnonymously(auth);
                     } catch (authErr) {
                         console.warn("Anoniem inloggen mislukt, lokale modus actief:", authErr);
-                        activateLocalFallback();
+                        activateLocalFallback(authErr);
+                        await fetchPostsFromDatabase();
                     }
                 }
             });
